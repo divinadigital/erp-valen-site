@@ -71,7 +71,7 @@ export default ({ planos }) => [
                 ['feira-lucro', 'Feche o dia', 'Na Feira da Vila entraram R$ 1.123,04. Tirando mercadoria, perdas, banca e maquininha, ficaram R$ 395,50.', 'Resultado do dia de feira, com o lucro']])
             + pontos('Loja, mercado e hortifrúti', 'O que muda para quem tem ponto fixo e nota para emitir.', [
                 ['Cupom fiscal da venda', 'Da venda da feira você abre a NFC-e já preenchida. A NF-e de mercadoria também sai daqui, com carta de correção e cancelamento.'],
-                ['A nota do fornecedor chega sozinha', 'O que emitirem contra o seu CNPJ vem da SEFAZ. Você confere e a nota vira conta a pagar.'],
+                ['A nota do fornecedor, sem digitar', 'Toque em Buscar na SEFAZ e veja o que emitiram contra o seu CNPJ. Você confere e a nota vira conta a pagar.'],
                 ['O preço certo por quilo', 'O custo da compra entra no resultado do dia. Se a tilápia subiu e o preço ficou, o lucro mostra.'],
                 ['Perda também é número', 'O que estragou fica registrado, com o valor, e a sobra boa entra na próxima feira. No fim do mês você sabe quanto custou comprar demais.']])
             + plano(planos, 'comercio', 'O plano da barraca e da loja', 'Tire ou ponha módulos: o preço acompanha.')
@@ -86,9 +86,9 @@ export default ({ planos }) => [
                 ['recorrencias', 'Deixe o fixo no automático', 'Suporte mensal, aluguel da sala, assinatura: a regra lança a conta em cada vencimento, até você encerrar.', 'Recorrências que geram contas a receber'],
                 ['receber', 'Veja quem falta pagar', 'O que vence, o que atrasou e o que já entrou, cada um com a sua soma. Pagamento em partes também conta.', 'Contas a receber separadas por situação'],
                 ['nfse', 'Emita a nota do serviço', 'NFS-e no padrão nacional, com o seu certificado digital. Dá para testar tudo antes de emitir a primeira que vale.', 'Formulário de emissão de NFS-e'],
-                ['projeto', 'Acompanhe a entrega', 'Tarefas, cronograma e horas de cada pessoa ficam ao lado do dinheiro do projeto.', 'Cronograma de um projeto com as tarefas do mês']])
+                ['projeto', 'Acompanhe a entrega', 'Tarefas, cronograma e as horas de cada pessoa ficam em um só lugar, com o orçamento do projeto.', 'Cronograma de um projeto com as tarefas do mês']])
             + pontos('Um jeito para cada rotina', '', [
-                ['Oficina e assistência técnica', 'Entrada no dia e o resto em parcelas, cada uma com o seu vencimento e a sua forma de pagamento.'],
+                ['Oficina e assistência técnica', 'Entrada no dia e o resto em parcelas, cada uma com o seu vencimento.'],
                 ['Salão e estética', 'Um atalho para cada serviço que se repete. Toque em Escova, mude o valor se precisar e grave.'],
                 ['Agência e consultoria', 'Um contrato por cliente, um projeto com prazo e as horas gastas em cada tarefa.'],
                 ['Quem atende na rua', 'Registre o recebimento no celular antes de sair da casa do cliente.']])
@@ -105,7 +105,7 @@ export default ({ planos }) => [
                 ['escola-mensalidades', 'Cobre quem atrasou', 'O valor de hoje já vem com multa e juros. O botão Cobrar escreve a mensagem do WhatsApp com o Pix copia e cola.', 'Mensalidades em atraso com o botão Cobrar'],
                 ['escola-diario', 'Conte o dia da creche', 'Comeu, dormiu, chorou, trocou. No fim da tarde, um botão abre o WhatsApp da família com o resumo. A alergia fica sempre à vista da equipe.', 'Diário da creche com alimentação e sono'],
                 ['escola-boletim', 'Entregue o boletim', 'Um por aluno ou a turma inteira, para imprimir ou salvar em PDF. As declarações de matrícula e frequência saem do mesmo lugar.', 'Boletim de um aluno com as médias por matéria']])
-            + `<section class="folha"><div class="abre"><h2>Do berçário à faculdade</h2><p>Cada nível abre com as séries, as matérias e o jeito de avaliar que ele pede. Você ajusta o que for diferente na sua escola.</p></div><dl class="niveis">${NIVEIS.map(([n, d]) => `<div><dt>${n}</dt><dd>${d}</dd></div>`).join('')}</dl></section>`
+            + `<section class="folha"><div class="abre"><h2>Do berçário à faculdade</h2><p>Cada nível abre com as séries e o jeito de avaliar que ele pede. Da educação infantil ao médio, já vem com os campos ou as matérias. Você ajusta o que for diferente na sua escola.</p></div><dl class="niveis">${NIVEIS.map(([n, d]) => `<div><dt>${n}</dt><dd>${d}</dd></div>`).join('')}</dl></section>`
             + plano(planos, 'escolas', 'O plano da escola', 'O preço é por módulo, e a soma está à vista.')
             + duvidas(fEscolas, 'Quanto fica parado todo mês em mensalidade atrasada? <a href="~/calculadoras/#inadimplencia">Calcule aqui</a>. E veja no guia o que a lei permite em <a href="~/guias/mensalidade-atrasada/">multa, juros e cobrança</a>.')
     },

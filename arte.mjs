@@ -16,7 +16,7 @@ export const telefone = (fotos, classe = '') => `<div class="fone ${classe}"><di
 
 /** Cena: os passos rolam de um lado, a tela real do sistema troca do outro. */
 export const cena = (titulo, texto, passos) => `<section class="cena" data-cena><div class="cena-topo"><h2>${titulo}</h2><p>${texto}</p></div>
-  <ol class="cena-passos">${passos.map(([f, t, d, alt], i) => `<li data-passo="${i}"><h3>${t}</h3><p>${d}</p><img class="cena-foto" src="~/estatico/fotos/${f}.webp" alt="" width="640" height="1312" loading="lazy"></li>`).join('')}</ol>
+  <ol class="cena-passos">${passos.map(([f, t, d, alt], i) => `<li data-passo="${i}"><h3>${t}</h3><p>${d}</p><img class="cena-foto" src="~/estatico/fotos/${f}.webp" alt="${alt}" width="640" height="1312" loading="lazy"></li>`).join('')}</ol>
   <div class="cena-fone">${telefone(passos.map(([f, , , alt]) => [f, alt]))}<div class="cena-pontos" aria-hidden="true">${passos.map(() => '<i></i>').join('')}</div></div></section>`;
 
 /** Os módulos que combinam com o ramo, já somados. */

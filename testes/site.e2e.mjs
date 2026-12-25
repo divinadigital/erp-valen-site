@@ -39,6 +39,10 @@ if (quer('paginas')) {
 
 if (quer('preco')) {
     const aba = await nav.aba({ calmo: true });
+    await aba.vai(`${site.url}precos/`); await espera(200);
+    const olhou = await aba.js(LIMPO + `const n = sessionStorage.getItem('plano'), u = location.search; qa('[data-linhas]').length; q('input[value=feira]').click(); await dorme(60); const g = JSON.parse(sessionStorage.getItem('plano')); qa('.monta-secao input:checked:not(:disabled), [data-monta] input:checked:not(:disabled)').forEach(c => c.click()); await dorme(60); return { n, u, g: g?.ids?.length, z: JSON.parse(sessionStorage.getItem('plano')).ids.length }`);
+    ok('olhar os preços não guarda plano', olhou.n === null && olhou.u === '', JSON.stringify(olhou)); ok('escolher guarda, e a lista vazia também', olhou.g > 0 && olhou.z === 0, JSON.stringify(olhou));
+    await aba.vai(`${site.url}precos/`); await espera(200); ok('voltar com a lista vazia mostra só o Financeiro', await aba.js(LIMPO + `return limpo(q('[data-total]').textContent)`) === reais(planos.base.preco));
     for (const r of planos.ramos) {
         await aba.vai(`${site.url}precos/?ramo=${r.id}`); await espera(150);
         const d = await aba.js(LIMPO + `return { total: limpo(q('[data-total]').textContent), linhas: qa('[data-linhas] .l').length, link: q('[data-assinar]').href, marcado: q('[data-ramos] [aria-pressed=true]').dataset.ramo }`);
@@ -117,7 +121,14 @@ if (quer('resto')) {
     // Teclado: menu Para quem, Escape e foco visível.
     const t = await nav.aba(); await t.vai(site.url); await espera(300); await t.tecla('Tab'); ok('Tab: primeiro o atalho para o conteúdo', await t.js(`return document.activeElement.className`) === 'pular');
     await t.js(`document.querySelector('.menu-ramos > button').focus()`); await t.tecla('Enter'); await espera(80); ok('Enter abre o menu de ramos', await t.js(`return document.querySelector('.menu-ramos > button').getAttribute('aria-expanded')`) === 'true'); await t.tecla('Escape'); ok('Escape fecha', await t.js(`return document.querySelector('.menu-ramos > button').getAttribute('aria-expanded')`) === 'false'); await t.fecha();
-    const m = await nav.aba({ w: 390, h: 800, celular: true }); await m.vai(site.url + 'modulos/'); await espera(200); d = await m.js(LIMPO + `q('.abre-menu').click(); await dorme(700); const v = getComputedStyle(q('.menu')).visibility, t = q('.abre-menu').textContent; q('.abre-menu').click(); return { v, t, solto: document.body.style.overflow }`); ok('celular: menu abre e fecha', d.v === 'visible' && d.t === 'Fechar' && d.solto === '', JSON.stringify(d)); await m.fecha();
+    const m = await nav.aba({ w: 390, h: 800, celular: true }); await m.vai(site.url + 'modulos/'); await espera(200); d = await m.js(LIMPO + `q('.abre-menu').click(); await dorme(700); const v = getComputedStyle(q('.menu')).visibility, t = q('.abre-menu').textContent; q('.abre-menu').click(); return { v, t, solto: document.body.style.overflow }`); ok('celular: menu abre e fecha', d.v === 'visible' && d.t === 'Fechar' && d.solto === '', JSON.stringify(d));
+    d = await m.js(LIMPO + `q('.abre-menu').click(); await dorme(60); const foco = !!document.activeElement.closest('.menu'), preso = q('main').inert; document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await dorme(60); return { foco, preso, volta: document.activeElement.className, livre: !q('main').inert }`); ok('celular: menu aberto tira a página do teclado', d.foco && d.preso && d.livre && /abre-menu/.test(d.volta), JSON.stringify(d)); await m.fecha();
+    // A pilha de moedas para abaixo dos botões e do contador.
+    for (const [w, h] of [[1366, 768], [1140, 800], [390, 844]]) for (const calmo of [false, true]) {
+        const p = await nav.aba({ w, h, calmo, celular: w < 700 }); await p.vai(site.url + 'precos/'); for (let i = 0; i < 3; i++) { await p.js(`document.querySelector('.fim').scrollIntoView({ block: 'end', behavior: 'instant' }); return 1`); await espera(300); } await espera(calmo ? 300 : 7000);
+        d = await p.js(`const c = document.querySelector('.fim .moedas'), k = c.getContext('2d'), R = c.getBoundingClientRect(), e = c.width / R.width, b = document.querySelector('.fim-texto').getBoundingClientRect(), t = k.getImageData(0, 0, c.width, Math.floor((b.bottom - R.top) * e)).data, f = k.getImageData(0, c.height - 30, c.width, 30).data, n = x => { let s = 0; for (let i = 3; i < x.length; i += 4) if (x[i] > 40) s++; return s; }; return { texto: n(t), fundo: n(f) }`);
+        ok(`moedas abaixo do texto em ${w}${calmo ? ' sem movimento' : ''}`, d.texto < 1500 && d.fundo > 1000, JSON.stringify(d)); await p.fecha();
+    }
     const s = await nav.aba({ semJs: true }); await s.vai(site.url); await espera(400); await s.cdp('Emulation.setScriptExecutionDisabled', { value: false }); ok('sem JavaScript o texto e a mesa aparecem', await s.js(`return !document.documentElement.classList.contains('js') && getComputedStyle(document.querySelector('.mesa')).visibility === 'visible' && document.querySelectorAll('.portas a').length === 4`)); await s.fecha();
 }
 

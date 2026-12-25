@@ -3,7 +3,7 @@
 const C = [
     ['preco-de-venda', 'Preço de venda', 'Por quanto vender para sobrar o que você quer?', 'A taxa, o imposto e a margem saem do preço final. Por isso a conta divide, em vez de somar por cima do custo.',
         [['custo', 'Custo do produto', 20, 1, 500, .5, '$'], ['taxa', 'Taxa do cartão', 4, 0, 15, .1, '%'], ['imposto', 'Imposto sobre a venda', 6, 0, 30, .5, '%'], ['despesas', 'Aluguel, luz, embalagem', 15, 0, 50, 1, '%'], ['margem', 'Lucro que você quer', 20, 0, 60, 1, '%']],
-        'Produtos com custo e preço, e o lucro de cada venda, ficam no módulo Feira.', 'margem-e-markup/', 'Entenda margem e markup'],
+        'Produtos com custo e preço, e o lucro por produto e por feira, ficam no módulo Feira.', 'margem-e-markup/', 'Entenda margem e markup'],
     ['lucro-da-feira', 'Lucro da feira', 'Quanto a feira deixou de verdade?', 'O dinheiro na gaveta engana: parte dele é a mercadoria da semana que vem.',
         [['vendas', 'Vendas do dia', 1123, 50, 8000, 1, '$'], ['mercadoria', 'Custo do que vendeu', 680, 0, 6000, 1, '$'], ['perdas', 'O que estragou', 9, 0, 800, 1, '$'], ['banca', 'Banca, gelo e combustível', 30, 0, 800, 1, '$'], ['cartao', 'Parte paga no cartão', 30, 0, 100, 1, '%'], ['taxa', 'Taxa da maquininha', 2.4, 0, 8, .1, '%']],
         'No sistema, essa conta sai sozinha quando você fecha a feira.', 'sair-do-caderno-de-fiado/', 'Como sair do caderno de fiado'],
@@ -15,7 +15,7 @@ const C = [
         'Com o módulo Projetos, você vê quantas horas cada trabalho levou.', 'caixa-e-competencia/', 'Caixa e competência'],
     ['ponto-de-equilibrio', 'Ponto de equilíbrio', 'Quanto vender só para pagar as contas?', 'Abaixo desse número, o mês fecha no vermelho. Acima dele começa o lucro.',
         [['fixos', 'Custos fixos do mês', 4200, 100, 60000, 100, '$'], ['preco', 'Preço médio de venda', 42, 1, 2000, 1, '$'], ['custo', 'Custo médio do que vende', 25, 0, 1900, 1, '$']],
-        'O DRE do sistema separa custo fixo e variável por categoria.', 'margem-e-markup/', 'Entenda margem e markup'],
+        'O DRE do sistema mostra quanto entrou e quanto saiu no mês, categoria por categoria.', 'margem-e-markup/', 'Entenda margem e markup'],
     ['inadimplencia', 'Inadimplência', 'Quanto dinheiro fica parado em mensalidade atrasada?', 'Conte quem atrasa num mês comum e quantos meses costuma levar para acertar.',
         [['alunos', 'Alunos pagantes', 120, 5, 3000, 1, 'alunos'], ['mensalidade', 'Mensalidade média', 420, 30, 6000, 10, '$'], ['atraso', 'Alunos que atrasam', 9, 0, 60, 1, '%'], ['meses', 'Meses até acertar', 2, 1, 12, 1, 'meses']],
         'O módulo Escola lista os atrasados e escreve a mensagem de cobrança com o Pix.', 'mensalidade-atrasada/', 'O que a lei permite na cobrança'],

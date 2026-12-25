@@ -61,7 +61,7 @@ main > section,main > article{padding:clamp(4rem,9vw,8.5rem) var(--margem)}
 .caderno .t{font-size:2.1em;margin-bottom:.18em;display:block}.caderno .l{line-height:1.62em;font-size:1.72em;line-height:.94em;height:.94em}
 .caderno .l.pago{text-decoration:line-through;text-decoration-color:#d2513b;opacity:.75}
 .recibo{width:21em;padding:1.1em 1.3em 1.3em;background:#dff0f6;border-radius:.3em;outline:1.5px solid #7fb9cf;outline-offset:-.5em}
-.recibo strong{font-size:1.5em;letter-spacing:-.03em}.recibo .num{color:#c8402b;font-weight:700}.recibo .campo{display:block;margin-top:.45em;border-bottom:1px solid #8fbccd;white-space:nowrap;overflow:hidden}.recibo .valor{display:inline-block;margin-top:.9em;padding:.2em .7em;border:1.5px solid #23261f;font-weight:700;font-size:1.15em}
+.recibo strong{font-size:1.5em;letter-spacing:-.03em}.recibo .num{color:#B73620;font-weight:700}.recibo .campo{display:block;margin-top:.45em;border-bottom:1px solid #8fbccd;white-space:nowrap;overflow:hidden}.recibo .valor{display:inline-block;margin-top:.9em;padding:.2em .7em;border:1.5px solid #23261f;font-weight:700;font-size:1.15em}
 .luz{width:15.5em;padding:1.1em 1.2em 1.3em;background:#fff;border-top:.55em solid var(--ambar)}.luz .gasto{display:flex;align-items:end;gap:.35em;height:4.4em;margin:.8em 0 .7em}.luz .gasto i{flex:1;background:#d5d9cf}.luz .gasto i:last-child{background:var(--coral)}
 .nota{width:19em;padding:.9em;background:#fdfdfd}.nota .caixas{display:grid;grid-template-columns:2fr 1fr;border:solid #33372e;border-width:1px 0 0 1px}.nota .caixas > span{padding:.3em .5em .4em;border:solid #33372e;border-width:0 1px 1px 0}.nota .larga{grid-column:1/-1}
 .barras{display:block;height:2.5em;margin-top:.9em;background:repeating-linear-gradient(90deg,#23261f 0 2px,#0000 2px 5px,#23261f 5px 6px,#0000 6px 8px,#23261f 8px 11px,#0000 11px 13px)}
@@ -97,7 +97,10 @@ main > .heroi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
 
 /* ------------------------------------------------------ quadro de módulos */
 .folha{background:var(--folha);color:var(--tinta);border-radius:clamp(1.8rem,4vw,3.5rem)}
-.folha :focus-visible{outline-color:var(--lima-escura)}.folha .miudo{color:var(--tinta-2)}
+.folha :focus-visible{outline-color:var(--lima-escura)}.topo.aberto .menu :focus-visible,.caixa :focus-visible,.conta-da :focus-visible{outline-color:var(--tinta)}.folha :is(.janela,.impressora,.sacola,.resumo) :focus-visible{outline-color:var(--lima)}
+.folha:has(+ .folha){border-bottom-left-radius:0;border-bottom-right-radius:0}.folha + .folha{border-top-left-radius:0;border-top-right-radius:0}
+:root:has(.sacola:not([hidden])){scroll-padding-bottom:7rem}
+::placeholder{color:var(--giz-2);opacity:1}.folha ::placeholder{color:var(--tinta-2)}.folha .miudo{color:var(--tinta-2)}
 .abre{display:grid;gap:1rem;margin-bottom:clamp(1.8rem,4vw,3.2rem)}.abre h2{max-width:17ch}
 .escolhe{position:relative;display:flex;flex-wrap:wrap;gap:.3rem;padding:.3rem;border-radius:1.9rem;background:var(--folha-2);width:max-content;max-width:100%}
 .escolhe button{position:relative;padding:.62rem 1.15rem;border:0;border-radius:1.6rem;background:none;font-weight:500;letter-spacing:-.01em;transition:color .25s}.escolhe [aria-pressed=true]{color:var(--folha)}
@@ -122,7 +125,7 @@ main > .heroi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
 .portas{display:flex;gap:.7rem;height:34rem}
 .porta{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:end;padding:1.5rem;border-radius:2rem;overflow:hidden;color:var(--tinta);text-decoration:none;transition:flex-grow .65s var(--out)}
 .porta:is(:hover,:focus-visible){flex-grow:2.1}.portas:not(:hover,:focus-within) .porta:first-child{flex-grow:1.7}
-.porta h3{max-width:9ch;transition:max-width .4s}.porta p{width:21rem;margin-top:.6rem;opacity:0;translate:0 .6rem;transition:opacity .25s,translate .4s var(--out)}
+.porta h3{max-width:9ch;transition:max-width .4s}.porta p{width:min(21rem,27vw);margin-top:.6rem;opacity:0;translate:0 .6rem;transition:opacity .25s,translate .4s var(--out)}
 .porta:is(:hover,:focus-visible) p,.portas:not(:hover,:focus-within) .porta:first-child p{opacity:1;translate:0 0;transition-delay:.18s}
 .objeto{position:absolute;inset:0;--pt:13px;pointer-events:none;scale:.84;transform-origin:50% 12%;transition:scale .6s var(--out)}.porta:is(:hover,:focus-visible) .objeto,.portas:not(:hover,:focus-within) .porta:first-child .objeto{scale:1}.objeto > span{position:absolute;left:50%;top:2.2rem;transition:translate .6s var(--out),rotate .6s var(--mola)}
 .objeto .tras{translate:-62% 0;rotate:-9deg}.objeto .frente{translate:-42% 5.6rem;rotate:5deg}
@@ -168,7 +171,7 @@ main > .abertura{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1f
 
 .cena{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(17rem,23rem);column-gap:clamp(2rem,8vw,9rem)}
 .cena-topo{grid-column:1/-1;display:grid;gap:1rem;margin-bottom:1rem}.cena-topo h2{max-width:16ch}.cena-topo p{color:#cdd3c4}
-.cena-passos li{display:flex;flex-direction:column;justify-content:center;min-height:74vh;opacity:.32;transition:opacity .4s}.cena-passos li.agora{opacity:1}.cena-passos p{margin-top:.8rem;font-size:1.14rem;color:#cdd3c4;max-width:30rem}.cena-passos h3{font-size:clamp(1.7rem,3vw,2.7rem)}
+.cena-passos li{display:flex;flex-direction:column;justify-content:center;min-height:74vh;opacity:.6;transition:opacity .4s}.cena-passos li.agora{opacity:1}.cena-passos p{margin-top:.8rem;font-size:1.14rem;color:#cdd3c4;max-width:30rem}.cena-passos h3{font-size:clamp(1.7rem,3vw,2.7rem)}
 .cena-foto{display:none}
 .cena-fone{position:sticky;top:calc(50vh - 20.4rem + var(--topo)/2);height:max-content;margin-top:calc(37vh - 21rem)}
 .fone{width:19rem;margin-inline:auto;padding:.65rem;border-radius:3rem;background:#070806;box-shadow:0 0 0 1.5px #3d4138,0 50px 80px -40px #000}
@@ -257,8 +260,8 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:1.5rem;height:1.5r
 .arquivo-fala{text-align:center;color:var(--giz-2);margin:1rem auto 0}
 
 /* -------------------------------------------------------- fim: as moedas */
-main > .fim,.fim{position:relative;min-height:min(44rem,92svh);display:grid;align-items:start;padding:clamp(4.5rem,9vw,8rem) var(--margem) 15rem;background:var(--funda);overflow:clip}
-.fim .moedas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}.fim-texto{position:relative;pointer-events:none;max-width:52rem}.fim-texto a{pointer-events:auto}.fim h2{font-size:clamp(2.5rem,6.4vw,5.6rem);letter-spacing:-.055em;line-height:.95}.fim p{margin-top:1.3rem;font-size:1.12rem;color:#cdd3c4}.contagem{font-size:.95rem!important;color:var(--giz-2)!important;font-variant-numeric:tabular-nums}.contagem span{color:var(--lima)}
+main > .fim,.fim{position:relative;min-height:min(44rem,92svh);display:grid;align-items:start;padding:clamp(4.5rem,9vw,8rem) var(--margem) clamp(15rem,20vw,18rem);background:var(--funda);overflow:clip}
+.fim .moedas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}.fim-texto{position:relative;z-index:1;pointer-events:none;max-width:52rem}.fim-texto a{pointer-events:auto}.fim h2{font-size:clamp(2.5rem,6.4vw,5.6rem);letter-spacing:-.055em;line-height:.95}.fim p{margin-top:1.3rem;font-size:1.12rem;color:#cdd3c4}.contagem{font-size:.95rem!important;color:var(--giz-2)!important;font-variant-numeric:tabular-nums}.contagem span{color:var(--lima)}
 .pe{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:2.5rem 2rem;padding:3.5rem var(--margem) 2rem;background:#0d0e0c;font-size:.98rem}.pe h2{font-size:.98rem;letter-spacing:-.01em;font-weight:600;margin-bottom:.7rem}.pe div > a:not(.marca),.pe div > span{display:block;padding:.28rem 0;color:var(--giz-2);text-decoration:none}.pe a:not(.marca):hover{color:var(--lima)}.pe-marca p{margin-top:.6rem;color:var(--giz-2)}.pe-fim{grid-column:1/-1;margin-top:1rem;color:#7d8375;font-size:.88rem}
 
 /* ----------------------------------------------------------- tela menor */
@@ -272,6 +275,7 @@ main > .fim,.fim{position:relative;min-height:min(44rem,92svh);display:grid;alig
   .ramos{position:static;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 0 1.4rem;background:none;box-shadow:none;opacity:1;visibility:inherit;translate:none}.ramos a{background:var(--tinta)!important;color:var(--giz)}
   main > .heroi{grid-template-columns:minmax(0,1fr);padding-block:2.6rem 3rem}.mesa{height:33rem;margin-top:1rem;max-width:44rem}
   .quadro,.monta,.pedido,.duas,.confere,.plano{grid-template-columns:minmax(0,1fr)}.plano-texto{position:static}.janela{position:relative;top:0;order:-1}
+  .marca{min-height:2.6rem}.pe div > a:not(.marca){padding:.5rem 0}.voltar{display:inline-flex;align-items:center;min-height:2.6rem}input[type=range]{height:2.6rem}
   .portas{flex-direction:column;height:auto}.porta{min-height:17rem;position:sticky;flex:none}.porta:nth-child(1){top:calc(var(--topo) + .6rem)}.porta:nth-child(2){top:calc(var(--topo) + 1.4rem)}.porta:nth-child(3){top:calc(var(--topo) + 2.2rem)}.porta:nth-child(4){top:calc(var(--topo) + 3rem)}
   .porta p{opacity:1;translate:none;width:auto;max-width:24rem}.porta{min-height:25rem}.porta .objeto{--pt:11px;scale:1}.objeto > span{top:1.3rem}.objeto .tras,.portas:not(:hover,:focus-within) .porta:first-child .tras,.porta:is(:hover,:focus-visible) .tras{translate:-84% 0;rotate:-7deg}.objeto .frente,.portas:not(:hover,:focus-within) .porta:first-child .frente,.porta:is(:hover,:focus-visible) .frente{translate:-22% 2.6rem;rotate:6deg}
   main > .abertura{grid-template-columns:minmax(0,1fr);min-height:0}.pe{grid-template-columns:repeat(2,1fr)}.pe-marca{grid-column:1/-1}
@@ -300,3 +304,5 @@ main > .fim,.fim{position:relative;min-height:min(44rem,92svh);display:grid;alig
 }
 @media (max-width:359px){.topo{gap:.45rem}.topo > .botao{padding:.4rem .75rem;font-size:.86rem}.abre-menu{padding:.4rem .75rem;font-size:.9rem}.marca{font-size:1.02rem;gap:.4rem}.prosa table{font-size:.8rem}.bloco-recibo{--pt:11.5px}}
 @media (min-width:360px){.prosa td.n{white-space:nowrap}}
+
+@media (min-width:1081px) and (max-width:1260px){.livro li{grid-template-columns:1fr;gap:.15rem}.livro .sobrou .din{font-size:1.25rem}}

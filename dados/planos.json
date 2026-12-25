@@ -46,7 +46,7 @@
             "nome": "Notas recebidas",
             "preco": 19,
             "icone": "fa-file-invoice",
-            "resumo": "As notas emitidas contra o seu CNPJ chegam da SEFAZ e viram contas a pagar.",
+            "resumo": "Busque na SEFAZ as notas emitidas contra o seu CNPJ e transforme em contas a pagar.",
             "itens": ["Busca na SEFAZ com o seu certificado", "Leitura do XML", "Conferência antes de lançar"]
         },
         {
@@ -55,7 +55,7 @@
             "preco": 39,
             "icone": "fa-receipt",
             "resumo": "NF-e de mercadoria, cupom NFC-e e NFS-e de serviço, com o seu certificado digital.",
-            "itens": ["NF-e, NFC-e e NFS-e", "Cancelamento e carta de correção", "Ambiente de teste antes de valer"]
+            "itens": ["NF-e, NFC-e e NFS-e", "Cancelamento e, na NF-e, carta de correção", "Ambiente de teste antes de valer"]
         },
         {
             "id": "feira",

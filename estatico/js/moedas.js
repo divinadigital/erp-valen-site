@@ -2,17 +2,20 @@
 import { parado, reais } from './comum.js';
 
 export function moedas(tela, contador) {
-    const c = tela.getContext('2d'), lista = [], dono = tela.parentElement;
-    let L, A, R, quadro = 0, quieto = 0, dedo = null;
+    const c = tela.getContext('2d'), lista = [], dono = tela.parentElement, texto = dono.querySelector('.fim-texto');
+    let L, A, R, limite, quadro = 0, quieto = 0, dedo = null;
 
     const mede = () => {
         const d = Math.min(2, devicePixelRatio), r = tela.getBoundingClientRect();
         L = r.width; A = r.height; R = Math.max(13, Math.min(23, L / 62));
         tela.width = L * d; tela.height = A * d; c.setTransform(d, 0, 0, d, 0, 0);
+        // Cabem as moedas que enchem o espaço livre: a pilha não sobe nos botões.
+        const livre = A - (texto.getBoundingClientRect().bottom - r.top);
+        limite = Math.round(Math.max(20, Math.floor(L / 2.05 / R) * Math.max(1, Math.floor((livre - 3 * R) / 1.8 / R)) * .8));
     };
     const nova = (x, y, v = (Math.random() - .5) * 2) => {
         lista.push({ x, y, px: x - v, py: y, r: R * (.86 + Math.random() * .28), a: Math.random() * 6.3, fora: x > L });
-        if (lista.length > 340) lista.shift();
+        if (lista.length > limite * 1.2) lista.splice(Math.floor(Math.random() * lista.length), 1);
         contador.textContent = reais(lista.length / 100); acorda();
     };
 
@@ -63,15 +66,16 @@ export function moedas(tela, contador) {
     const acorda = () => { quieto = 0; if (!quadro) quadro = requestAnimationFrame(anda); };
 
     mede();
-    const total = Math.round(Math.min(230, L / 6.2));
+    const total = Math.round(Math.min(230, L / 6.2, limite));
     if (parado) {
-        for (let i = 0; i < total; i++) { const x = Math.random() * L, y = A - Math.random() * 120; lista.push({ x, y, px: x, py: y, r: R, a: 0 }); }
-        for (let i = 0; i < 260; i++) passo();
+        const n = Math.floor(L / 2.05 / R);
+        for (let i = 0; i < total; i++) { const f = Math.floor(i / n), x = (i % n + .5 + f % 2 * .5) * L / n + Math.random() * 4, y = A - R * (1 + f * 1.8); lista.push({ x, y, px: x, py: y, r: R * (.9 + Math.random() * .18), a: Math.random() * 6.3 }); }
+        for (let i = 0; i < 90; i++) passo();
         contador.textContent = reais(lista.length / 100); pinta(); return;
     }
 
     // Elas chegam por onde a moeda do topo chegou: o canto direito. No celular entram por baixo do texto, para não passar por trás dele.
-    let caiu = 0; const estreita = L < 1000, texto = dono.querySelector('.fim-texto'), abaixo = estreita ? texto.getBoundingClientRect().bottom - tela.getBoundingClientRect().top + R : 0;
+    let caiu = 0; const estreita = L < 1000, abaixo = estreita ? texto.getBoundingClientRect().bottom - tela.getBoundingClientRect().top + R : 0;
     const chuva = setInterval(() => {
         for (let i = 0; i < 3 && caiu < total; i++, caiu++) estreita ? nova(L + R + Math.random() * 90, abaixo + Math.random() * 50, -3 - Math.random() * 7) : nova(L - R - Math.random() * L * .3, -30 - Math.random() * 160, -Math.random() * 7);
         if (caiu >= total) clearInterval(chuva);

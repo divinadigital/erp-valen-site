@@ -14,11 +14,11 @@ const contadores = {
   <p class="acoes">${botao('~/assinar/', 'Pedir teste para um cliente')}${botao('~/modulos/', 'Ver os módulos', 'vazado')}</p></div>
   <div class="regime" data-regime><div class="escolhe escuro" role="group" aria-label="Regime"><button type="button" data-ramo="competencia" aria-pressed="true">Competência</button><button type="button" data-ramo="caixa" aria-pressed="false">Caixa</button></div>
     <div class="livro">${mes('dez', 'Dezembro')}${mes('jan', 'Janeiro')}</div><p class="miudo" data-frase aria-live="polite">Cada valor fica no mês em que aconteceu. Troque o regime e veja o mês mudar.</p></div></section>
-<section class="folha duas"><div class="abre"><h2>O que sai do sistema</h2><p>Você filtra por período, banco, categoria e a quem o gasto pertence: empresa ou casa.</p></div>
+<section class="folha duas"><div class="abre"><h2>O que sai do sistema</h2><p>Conforme o relatório, você filtra por período, banco, categoria e a quem o gasto pertence: empresa ou casa.</p></div>
   <dl class="sai-lista">${SAIDAS.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>
 <section><div class="abre"><h2>As notas do mês</h2></div>
   <div class="pontos"><div><h3>Recebidas</h3><p>O módulo Notas recebidas busca na SEFAZ o que foi emitido contra o CNPJ do cliente. Também lê o XML solto ou um .zip com o lote do mês. Depois da conferência, a nota vira conta a pagar.</p></div>
-    <div><h3>Emitidas</h3><p>NF-e, NFC-e e NFS-e do padrão nacional, com cancelamento e carta de correção. O XML de cada nota fica guardado para baixar.</p></div>
+    <div><h3>Emitidas</h3><p>NF-e, NFC-e e NFS-e do padrão nacional, com cancelamento. A NF-e aceita também carta de correção. O XML de cada nota fica guardado para baixar.</p></div>
     <div><h3>Códigos fiscais</h3><p>NCM, CFOP e situação tributária ficam no cadastro. Você define com o cliente, testa no ambiente sem valor fiscal e só então libera para valer.</p></div>
     <div><h3>Diferença no banco</h3><p>Na conciliação, a linha do extrato que não bate com nenhum lançamento fica à vista até alguém resolver.</p></div></div></section>
 <section class="folha duas"><div class="abre"><h2>Dúvidas de contador</h2></div>${perguntas([
@@ -46,7 +46,7 @@ const seguranca = {
     <div><h3>Arquivos com porteiro</h3><p>Contratos, comprovantes e fotos só abrem para quem entrou no sistema da sua empresa. O endereço do arquivo, sozinho, não mostra nada.</p></div>
     <div><h3>Longe da senha do banco</h3><p>Você importa o arquivo do extrato. O sistema nunca pede a senha do seu banco e não movimenta dinheiro.</p></div></div></section>
 <section class="duas"><div class="abre"><h2>Quando a nossa equipe entra</h2></div><div class="pontos" style="grid-template-columns:minmax(0,1fr)"><div><h3>Com nome na porta</h3><p>Para ajudar, alguém da equipe pode entrar na sua conta. Enquanto isso, o nome no alto da tela aparece com a palavra (suporte), e a entrada fica registrada com data e hora.</p></div>
-    <div><h3>Com o assistente ligado</h3><p>Se a sua empresa usa o módulo Assistente com IA, a pergunta, a foto e os dados necessários para responder vão para o serviço de inteligência artificial configurado. As anotações do cofre não vão. Sem o módulo, nada disso sai daqui.</p></div></div></section>
+    <div><h3>Quando a inteligência artificial entra</h3><p>Ao usar o assistente, ler um cupom por foto ou pedir a análise da projeção de caixa, o que for necessário para responder vai para o serviço de inteligência artificial configurado. As anotações do cofre não vão.</p></div></div></section>
 <section class="folha duas"><div class="abre"><h2>A sua parte</h2></div><div class="sai-lista">${[['Use uma senha só daqui', 'Senha repetida em outro site é a porta mais comum.'], ['Tire o acesso de quem saiu', 'Leva um minuto, na tela de Usuários.'], ['Confira o Pix no banco', 'Olhe no aplicativo antes de entregar a mercadoria.'], ['Guarde os relatórios do mês', 'Exporte em Excel, CSV ou PDF e deixe uma cópia com você.']].map(([a, b]) => `<div style="grid-template-columns:minmax(0,1fr)"><h3>${a}</h3><p style="color:var(--tinta-2)">${b}</p></div>`).join('')}</div></section>`
 };
 
@@ -60,7 +60,7 @@ const AJUDA = planos => [
         ['trazer-dados', 'Posso trazer dados de outro sistema?', 'O extrato entra por arquivo OFX, CSV ou Excel, e as notas recebidas entram por XML ou .zip. Clientes, fornecedores e contas em aberto você cadastra na tela.'],
         ['idiomas', 'Em que idiomas o sistema funciona?', 'Português, inglês, espanhol, chinês e alemão. A moeda acompanha o idioma, com os valores convertidos pela cotação do dia. Se preferir, deixe tudo em reais.']]],
     ['Contas, bancos e cartões', [
-        ['baixa', 'Como marco uma conta como paga?', 'Toque em Pagar ou em Receber na linha da conta, confira a data, o valor e o banco, e confirme. O saldo do banco muda na hora.'],
+        ['baixa', 'Como marco uma conta como paga?', 'Em Contas a Pagar, toque em Quitar. Em Contas a Receber, toque em Receber tudo. Confira a data, o valor e o banco, e confirme: o saldo do banco muda na hora. Para registrar só uma parte, use Parcial.'],
         ['parcial', 'O cliente pagou só uma parte. E agora?', 'Informe o valor que entrou. O restante continua em aberto na mesma conta, com o histórico do que já foi pago.'],
         ['repetidas', 'Aluguel e internet precisam ser lançados todo mês?', 'Não. Cadastre uma recorrência: semanal, quinzenal, mensal, bimestral, trimestral, semestral ou anual. O sistema lança as próximas para você.'],
         ['cartao', 'Como ficam as compras parceladas no cartão?', 'Cada parcela cai na fatura certa, conforme o dia de fechamento. Quando a fatura fecha, o total vira uma conta a pagar só, com o vencimento do cartão.'],
@@ -73,13 +73,13 @@ const AJUDA = planos => [
         ['pix', 'Como funciona o Pix na venda?', 'O sistema mostra um QR com o valor da venda, usando a sua própria chave. O dinheiro vai direto para a sua conta. Confira no aplicativo do banco antes de entregar.'],
         ['fiado', 'Como anoto o fiado?', 'Na hora de cobrar, escolha Fiado e o nome do freguês. Ele ganha uma página com o que levou, o que pagou e quanto falta.'],
         ['balanca', 'A balança conversa com o sistema?', 'Não. Você lê o peso na balança e digita. O valor aparece enquanto você digita, e também dá para fazer o contrário: digitar R$ 20,00 e ver quantos gramas são.'],
-        ['cupom', 'Posso emitir cupom fiscal de uma venda?', 'Pode, com o módulo Emissão de notas. A NFC-e abre já preenchida com os itens da venda.']]],
+        ['cupom', 'Posso emitir cupom fiscal de uma venda?', 'Pode, com o módulo Emissão de notas. A NFC-e abre já preenchida com os itens da venda. O botão aparece nas vendas que não são fiado.']]],
     ['Notas fiscais', [
         ['quais-notas', 'Quais notas o sistema emite?', 'NF-e de mercadoria, NFC-e de balcão e NFS-e de serviço no padrão nacional.'],
-        ['para-emitir', 'O que preciso para emitir?', 'O certificado digital A1 da empresa, o credenciamento na SEFAZ do seu estado e os códigos fiscais dos produtos. Para o cupom, também o CSC. O seu contador ajuda nessa parte.'],
+        ['para-emitir', 'O que preciso para emitir?', 'O certificado digital A1 da empresa, o credenciamento na SEFAZ do seu estado e os códigos fiscais dos produtos. O seu contador ajuda nessa parte.'],
         ['homologacao', 'Dá para treinar sem valer?', 'Dá. O sistema começa no ambiente de teste, em que a nota é transmitida mas não tem valor fiscal. Você muda para valer quando estiver tudo certo.'],
         ['prefeitura', 'A minha prefeitura aceita?', 'A NFS-e sai pelo padrão nacional. Confira no portal nacional da NFS-e se o seu município já participa.'],
-        ['corrigir', 'Errei a nota. Como corrijo?', 'Pela tela da nota você cancela, dentro do prazo do seu estado, ou manda uma carta de correção quando o erro permite.']]],
+        ['corrigir', 'Errei a nota. Como corrijo?', 'Na tela da nota, o administrador cancela dentro do prazo do seu estado. Na NF-e, dá para mandar uma carta de correção quando o erro permite.']]],
     ['Escola', [
         ['niveis', 'Serve para creche e também para faculdade?', 'Serve. Ao criar a turma, você escolhe a etapa: creche, pré, fundamental, médio, técnico, superior ou curso livre. As telas mudam conforme a etapa.'],
         ['media', 'Consigo usar a regra de notas da minha escola?', 'Consegue. Você define a média para passar, os pesos das avaliações, a recuperação e se o ano é dividido em bimestres, trimestres ou semestres.'],

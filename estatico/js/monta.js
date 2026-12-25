@@ -49,20 +49,20 @@ if (monta) {
         if (!parado) { await espera(260); const a = l.offsetHeight; await l.animate([{ height: a + 'px', opacity: 1 }, { height: 0, opacity: 0 }], { duration: 240, easing: 'cubic-bezier(.4,0,.2,1)' }).finished; }
         l.remove();
     };
+    let mexeu = false;   // sem uma escolha da pessoa, nada fica guardado
     const soTotal = () => {
         const ids = chaves.filter(c => c.checked).map(c => c.value), v = soma(ids);
         rolaDinheiro(total, v); rolaDinheiro(barra, v); fala.textContent = ids.length ? `${DADOS.base.nome}, ${nomes(ids)}.` : 'Só o Financeiro.';
-        $$('[data-assinar]', monta).forEach(a => { a.href = linkAssinar(ramo, ids); }); lembra({ ramo, ids });
-        history.replaceState(null, '', `?ramo=${ramo}&modulos=${ids.join(',')}`);
+        $$('[data-assinar]', monta).forEach(a => { a.href = linkAssinar(ramo, ids); }); if (mexeu) { lembra({ ramo, ids }); history.replaceState(null, '', `?ramo=${ramo}&modulos=${ids.join(',')}`); }
     };
     const muda = c => { c.checked ? imprime(c.value) : risca(c.value); soTotal(); };
     const poe = async quer => { const agora = ramo; for (const c of chaves.filter(c => c.checked !== quer.includes(c.value))) { if (ramo !== agora) return; c.checked = !c.checked; muda(c); if (!parado) await espera(120); } soTotal(); };
-    const marca = escolhe($('[data-ramos]'), id => { ramo = id; poe(DADOS.ramos.find(r => r.id === id).modulos); });
-    chaves.forEach(c => c.addEventListener('change', () => muda(c)));
-    $$('[data-abre-ramo]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ramo = a.dataset.abreRamo; marca(ramo); monta.scrollIntoView({ behavior: parado ? 'auto' : 'smooth', block: 'start' }); poe(DADOS.ramos.find(r => r.id === ramo).modulos); }));
+    const marca = escolhe($('[data-ramos]'), id => { mexeu = true; ramo = id; poe(DADOS.ramos.find(r => r.id === id).modulos); });
+    chaves.forEach(c => c.addEventListener('change', () => { mexeu = true; muda(c); }));
+    $$('[data-abre-ramo]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); mexeu = true; ramo = a.dataset.abreRamo; marca(ramo); monta.scrollIntoView({ behavior: parado ? 'auto' : 'smooth', block: 'start' }); poe(DADOS.ramos.find(r => r.id === ramo).modulos); }));
 
     const guardado = lembra(), pedido = url.get('ramo');
-    if (DADOS.ramos.some(r => r.id === pedido)) { ramo = pedido; marca(ramo); poe(url.has('modulos') ? url.get('modulos').split(',').filter(conhecido) : DADOS.ramos.find(r => r.id === ramo).modulos); }
-    else if (guardado?.ids?.length) { ramo = guardado.ramo; marca(ramo); poe(guardado.ids.filter(conhecido)); }
+    if (DADOS.ramos.some(r => r.id === pedido)) { mexeu = true; ramo = pedido; marca(ramo); poe(url.has('modulos') ? url.get('modulos').split(',').filter(conhecido) : DADOS.ramos.find(r => r.id === ramo).modulos); }
+    else if (guardado?.ids) { mexeu = true; ramo = guardado.ramo; marca(ramo); poe(guardado.ids.filter(conhecido)); }
     else { ramo = 'comercio'; marca(ramo); poe(DADOS.ramos[0].modulos); }
 }

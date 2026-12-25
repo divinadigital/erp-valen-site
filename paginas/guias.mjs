@@ -55,7 +55,7 @@ ${tabela(['Regime', 'Dezembro', 'Janeiro', 'Soma'], [['Competência', 'R$ 1.000,
 <p>Para saber se o negócio dá lucro. Se dezembro vendeu bem e recebeu mal, o problema é de cobrança. Se vendeu mal e recebeu bem, porque caíram parcelas antigas, o problema aparece em fevereiro. Só a competência avisa antes.</p>
 <h2>O erro mais comum</h2>
 <p>Misturar os dois na mesma planilha: vendas pela data da nota e despesas pela data do pagamento. O resultado não quer dizer nada. Escolha um regime por relatório e escreva qual é no título.</p>
-<p>No ERP Valen, o painel e os relatórios têm um botão que troca entre caixa e competência, com os mesmos lançamentos.</p>`
+<p>No ERP Valen, o Dashboard e o Painel têm um botão que troca entre caixa e competência. No DRE, você escolhe a data que vale.</p>`
     },
     {
         rota: 'mensalidade-atrasada/', titulo: 'Mensalidade atrasada: quanto cobrar e o que a escola não pode fazer',

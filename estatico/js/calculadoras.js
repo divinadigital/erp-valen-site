@@ -27,11 +27,11 @@ export const CONTAS = {
     },
     'ponto-de-equilibrio': ({ fixos, preco, custo }) => {
         if (custo >= preco) return { erro: 'O custo é igual ou maior que o preço. Assim, cada venda aumenta o prejuízo: revise o preço antes.' };
-        const q = Math.ceil(fixos / (preco - custo) - 1e-9);
-        return { titulo: 'Venda no mês', valor: q * preco, frase: `São ${inteiro(q)} vendas de ${reais(preco)}, umas ${inteiro(q / 26)} por dia aberto. Cada uma deixa ${reais(preco - custo)} para pagar o fixo.`, fatias: [['Mercadoria', q * custo, '#161814'], ['Custos fixos', q * (preco - custo), '#F4B854']] };
+        const q = Math.max(0, Math.ceil(fixos / (preco - custo) - 1e-9)), sobra = reais(preco - custo);
+        return { titulo: 'Venda no mês', valor: q * preco, frase: !q ? `Sem custo fixo, a primeira venda já deixa ${sobra}.` : `${q === 1 ? 'É 1 venda' : `São ${inteiro(q)} vendas`} de ${reais(preco)}${q < 39 ? '' : `, umas ${inteiro(q / 26)} por dia aberto`}. Cada uma deixa ${sobra} para pagar o fixo.`, fatias: [['Mercadoria', q * custo, '#161814'], ['Custos fixos', q * (preco - custo), '#F4B854']] };
     },
     inadimplencia: ({ alunos, mensalidade, atraso, meses }) => {
-        const atrasados = alunos * atraso / 100, mes = atrasados * mensalidade, parado = mes * meses, tudo = alunos * mensalidade;
+        const atrasados = alunos * Math.min(100, atraso) / 100, mes = atrasados * mensalidade, parado = mes * meses, tudo = alunos * mensalidade;
         return { titulo: 'Parado agora', valor: parado, ruim: parado > 0, frase: `Todo mês, ${reais(mes)} deixam de entrar no dia certo. Isso é ${pct(tudo ? mes / tudo * 100 : 0)} do que a escola fatura.`, fatias: [['Em dia', Math.max(0, tudo - mes), '#B9F23F'], ['Atrasado no mês', mes, '#FC907B']] };
     },
     meta: ({ valor, tenho, meses }) => {
