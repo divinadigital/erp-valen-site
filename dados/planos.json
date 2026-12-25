@@ -1,0 +1,146 @@
+{
+    "leia_me": "Preços, nomes e módulos do ERP Valen. Este é o único lugar para mudar um preço: o painel SaaS, a tela de Módulos e o site leem daqui. Depois de mudar, leve a cópia para o site com: bash scripts/planos-para-o-site.sh <pasta do site>",
+    "teste_dias": 14,
+    "base": {
+        "id": "financeiro",
+        "nome": "Financeiro",
+        "preco": 49,
+        "icone": "fa-wallet",
+        "resumo": "O controle do dinheiro de ponta a ponta: contas, bancos, cartões e relatórios.",
+        "itens": [
+            "Contas a pagar e a receber, com parcelas e baixa parcial",
+            "Bancos, transferências e cartões de crédito",
+            "Conciliação do extrato em OFX, CSV e Excel",
+            "Recorrências e modelos de lançamento",
+            "Clientes, fornecedores e categorias",
+            "Painel financeiro, DRE e fluxo de caixa"
+        ]
+    },
+    "modulos": [
+        {
+            "id": "planejamento",
+            "nome": "Metas e orçamento",
+            "preco": 19,
+            "icone": "fa-bullseye",
+            "resumo": "Quanto dá para gastar, quanto falta para a meta e como fica o caixa nos próximos meses.",
+            "itens": ["Orçamento por categoria", "Metas com ritmo necessário", "Projeção de caixa mês a mês"]
+        },
+        {
+            "id": "analise",
+            "nome": "Análises avançadas",
+            "preco": 19,
+            "icone": "fa-chart-pie",
+            "resumo": "Monte os seus próprios relatórios e acompanhe os indicadores do negócio.",
+            "itens": ["Relatórios montados por você", "Indicadores e comparações", "Exportação para planilha"]
+        },
+        {
+            "id": "contratos",
+            "nome": "Contratos",
+            "preco": 19,
+            "icone": "fa-file-contract",
+            "resumo": "Contratos com parcelas, anexos e histórico, já ligados ao que você tem a pagar e a receber.",
+            "itens": ["Parcelas viram contas sozinhas", "Anexos e histórico", "Vencimentos à vista"]
+        },
+        {
+            "id": "notas_recebidas",
+            "nome": "Notas recebidas",
+            "preco": 19,
+            "icone": "fa-file-invoice",
+            "resumo": "As notas emitidas contra o seu CNPJ chegam da SEFAZ e viram contas a pagar.",
+            "itens": ["Busca na SEFAZ com o seu certificado", "Leitura do XML", "Conferência antes de lançar"]
+        },
+        {
+            "id": "notas_fiscais",
+            "nome": "Emissão de notas",
+            "preco": 39,
+            "icone": "fa-receipt",
+            "resumo": "NF-e de mercadoria, cupom NFC-e e NFS-e de serviço, com o seu certificado digital.",
+            "itens": ["NF-e, NFC-e e NFS-e", "Cancelamento e carta de correção", "Ambiente de teste antes de valer"]
+        },
+        {
+            "id": "feira",
+            "nome": "Feira",
+            "preco": 29,
+            "icone": "fa-store",
+            "resumo": "Venda pelo celular mesmo sem internet, com Pix, fiado e o lucro de cada feira.",
+            "itens": ["Venda no celular, com ou sem internet", "Pix na tela e caderneta de fiado", "Lucro e perda de cada dia"]
+        },
+        {
+            "id": "escola",
+            "nome": "Escola",
+            "preco": 39,
+            "icone": "fa-school",
+            "resumo": "Da creche ao ensino superior: matrículas, mensalidades, chamada, notas e boletim.",
+            "itens": ["Matrícula com plano de parcelas e bolsa", "Chamada, notas e boletim", "Diário da creche e quem pode buscar", "Mensalidades e inadimplência"]
+        },
+        {
+            "id": "patinacao",
+            "nome": "Escola de patinação",
+            "preco": 29,
+            "icone": "fa-person-skating",
+            "resumo": "Turmas, chamada, mensalidades e o aluguel de patins num lugar só.",
+            "itens": ["Turmas, locais e chamada", "Fechamento mensal por turma", "Aluguel e manutenção de patins"]
+        },
+        {
+            "id": "projetos",
+            "nome": "Projetos",
+            "preco": 29,
+            "icone": "fa-diagram-project",
+            "resumo": "Tarefas, quadro kanban, cronograma, equipes e horas trabalhadas.",
+            "itens": ["Kanban e cronograma", "Equipes e horas", "Documentos por projeto"]
+        },
+        {
+            "id": "mercado",
+            "nome": "Compras de mercado",
+            "preco": 19,
+            "icone": "fa-basket-shopping",
+            "resumo": "Guarde cada compra e veja como o preço dos produtos mudou.",
+            "itens": ["Itens digitados ou lidos do cupom", "Histórico de preços", "Comparação entre mercados"]
+        },
+        {
+            "id": "assistente",
+            "nome": "Assistente com IA",
+            "preco": 29,
+            "icone": "fa-wand-magic-sparkles",
+            "resumo": "Fotografe o boleto ou escreva o que pagou: a IA preenche e você confirma.",
+            "itens": ["Foto do comprovante pelo celular", "Lançamento por texto", "Anotações e perguntas sobre as suas contas"]
+        }
+    ],
+    "ramos": [
+        {
+            "id": "comercio",
+            "nome": "Comércio e feira",
+            "icone": "fa-store",
+            "resumo": "Lojas, mercados, hortifrúti e feirantes.",
+            "modulos": ["feira", "notas_fiscais", "notas_recebidas", "planejamento"]
+        },
+        {
+            "id": "servicos",
+            "nome": "Serviços e autônomos",
+            "icone": "fa-screwdriver-wrench",
+            "resumo": "Oficinas, beleza, técnicos, consultores e agências.",
+            "modulos": ["contratos", "notas_fiscais", "projetos", "planejamento"]
+        },
+        {
+            "id": "escolas",
+            "nome": "Escolas e cursos",
+            "icone": "fa-school",
+            "resumo": "Creches, colégios, cursos técnicos, faculdades e cursos livres.",
+            "modulos": ["escola", "notas_fiscais", "planejamento"]
+        },
+        {
+            "id": "casa",
+            "nome": "Casa e família",
+            "icone": "fa-house",
+            "resumo": "Contas da casa, cartões, compras de mercado, metas e orçamento.",
+            "modulos": ["planejamento", "mercado"]
+        },
+        {
+            "id": "outro",
+            "nome": "Outro ramo",
+            "icone": "fa-shapes",
+            "resumo": "Comece pelo financeiro e ligue o resto quando precisar.",
+            "modulos": []
+        }
+    ]
+}

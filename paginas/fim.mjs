@@ -1,0 +1,1 @@
+export default [{ rota: '404.html', titulo: 'Página não encontrada', descricao: 'Esta página não existe.', escondida: true, semFim: true, corpo: '<section class="simples"><h1>Esta conta não fechou.</h1><p>A página que você procura mudou de lugar ou nunca existiu.</p><p class="acoes"><a class="botao" href="~/">Voltar ao início</a></p></section>' }];

@@ -1,0 +1,16 @@
+{
+    "leia_me": "Dados do site. Mude aqui e salve: o GitHub refaz as páginas sozinho em cerca de um minuto. Os preços ficam em planos.json.",
+    "nome": "ERP Valen",
+    "slogan": "Cada centavo conta",
+    "endereco": "https://divinadigital.github.io/erp-valen-site/",
+    "whatsapp": "",
+    "whatsapp_leia_me": "Só números, com 55 e DDD. Exemplo: 5519900000000. Vazio = o site mostra o número de exemplo e não abre o WhatsApp.",
+    "telefone_de_exemplo": "(00) 00000-0000",
+    "email": "",
+    "painel": "",
+    "painel_leia_me": "Endereço do painel SaaS, sem barra no fim. Exemplo: https://painel.seudominio.com.br. É para lá que vão os pedidos. No painel, libere este site em SAAS_SITE_ORIGENS.",
+    "entrar": "",
+    "entrar_leia_me": "Endereço em que os clientes entram no sistema. Vazio = o botão Entrar não aparece.",
+    "empresa": { "razao_social": "", "cnpj": "", "endereco": "", "email_dos_dados": "" },
+    "aparecer_no_google": false
+}
