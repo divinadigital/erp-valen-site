@@ -1,8 +1,8 @@
 // Módulos e preços: o mesmo plano, visto como lista e como cupom que imprime. Nomes e valores vêm de dados/planos.json.
 import { din, botao, TESTAR, RAMOS, perguntas } from '../moldura.mjs';
 
-const FOTO = { financeiro: 'receber', planejamento: 'casa-projecao', contratos: 'contratos', notas_fiscais: 'nfse', feira: 'vender', escola: 'escola-chamada', projetos: 'projeto', mercado: 'casa-mercado' };
-const TIRA = [['fiado', 'Caderneta de fiado'], ['escola-mensalidades', 'Mensalidades em atraso'], ['casa-projecao', 'Projeção de caixa'], ['contratos', 'Contratos'], ['feira-lucro', 'Resultado da feira'], ['escola-notas', 'Notas da turma'], ['casa-cartoes', 'Cartões de crédito'], ['projeto', 'Cronograma do projeto'], ['modulos', 'Liga e desliga dos módulos']];
+const FOTO = { financeiro: 'receber', planejamento: 'casa-projecao', analise: 'analises', contratos: 'contratos', notas_fiscais: 'nfse', feira: 'vender', escola: 'escola-chamada', patinacao: 'patinacao', projetos: 'projeto', mercado: 'casa-mercado' };
+const TIRA = [['fiado', 'Caderneta de fiado'], ['casa-grafico', 'Receitas e despesas do ano'], ['escola-mensalidades', 'Mensalidades em atraso'], ['casa-projecao', 'Projeção de caixa'], ['contratos', 'Contratos'], ['feira-resultado', 'Vendas e lucro de cada feira'], ['escola-notas', 'Notas da turma'], ['analises', 'Saúde do negócio'], ['casa-cartoes', 'Cartões de crédito'], ['projeto', 'Cronograma do projeto'], ['modulos', 'Liga e desliga dos módulos']];
 
 const fPrecos = teste => [
     ['O teste cobra alguma coisa?', `Não. São ${teste} dias, e o pedido não pede cartão. A contagem começa no dia em que o seu acesso é liberado.`],

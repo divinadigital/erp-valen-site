@@ -68,7 +68,8 @@ export default ({ planos }) => [
                 ['peso', 'Digite o peso', '1,250 kg de filé de tilápia a R$ 42,90 o quilo dá R$ 53,63. A conta aparece enquanto você digita.', 'Teclado de peso com o valor calculado'],
                 ['pix', 'Mostre o Pix', 'O QR já sai com o valor da venda. O freguês aponta a câmera, e você confere no aplicativo do banco antes de entregar.', 'QR code do Pix com o valor da venda'],
                 ['fiado', 'Anote o fiado', 'Cada freguês tem a sua conta, com a data combinada. Pagou uma parte? O sistema abate e mostra quanto falta.', 'Caderneta de fiado com quatro fregueses'],
-                ['feira-lucro', 'Feche o dia', 'Na Feira da Vila entraram R$ 1.123,04. Tirando mercadoria, perdas, banca e maquininha, ficaram R$ 395,50.', 'Resultado do dia de feira, com o lucro']])
+                ['feira-lucro', 'Feche o dia', 'Na Feira da Vila entraram R$ 1.123,04. Tirando mercadoria, perdas, banca e maquininha, ficaram R$ 395,50.', 'Resultado do dia de feira, com o lucro'],
+                ['feira-resultado', 'No fim do mês, compare', 'Cada coluna é uma feira. As sete de dezembro venderam R$ 7.817,43 e deixaram R$ 2.751,34. Embaixo, para onde foi a diferença.', 'Gráfico com as vendas e o lucro de cada feira do mês']])
             + pontos('Loja, mercado e hortifrúti', 'O que muda para quem tem ponto fixo e nota para emitir.', [
                 ['Cupom fiscal da venda', 'Da venda da feira você abre a NFC-e já preenchida. A NF-e de mercadoria também sai daqui, com carta de correção e cancelamento.'],
                 ['A nota do fornecedor, sem digitar', 'Toque em Buscar na SEFAZ e veja o que emitiram contra o seu CNPJ. Você confere e a nota vira conta a pagar.'],
@@ -84,7 +85,7 @@ export default ({ planos }) => [
             + cena('Do contrato assinado ao dinheiro na conta', 'As telas são do sistema, com dados de exemplo.', [
                 ['contratos', 'Cadastre o contrato', 'Valor, número de parcelas e dia do vencimento. As doze contas a receber aparecem na mesma hora, com o arquivo do contrato anexado.', 'Lista de contratos ativos com o total a receber'],
                 ['recorrencias', 'Deixe o fixo no automático', 'Suporte mensal, aluguel da sala, assinatura: a regra lança a conta em cada vencimento, até você encerrar.', 'Recorrências que geram contas a receber'],
-                ['receber', 'Veja quem falta pagar', 'O que vence, o que atrasou e o que já entrou, cada um com a sua soma. Pagamento em partes também conta.', 'Contas a receber separadas por situação'],
+                ['receber', 'Veja quem falta pagar', 'O que vence, o que atrasou e o que já entrou, cada um com a sua soma. Toque em Vencidas e a lista mostra só quem atrasou.', 'Contas a receber separadas por situação'],
                 ['nfse', 'Emita a nota do serviço', 'NFS-e no padrão nacional, com o seu certificado digital. Dá para testar tudo antes de emitir a primeira que vale.', 'Formulário de emissão de NFS-e'],
                 ['projeto', 'Acompanhe a entrega', 'Tarefas, cronograma e as horas de cada pessoa ficam em um só lugar, com o orçamento do projeto.', 'Cronograma de um projeto com as tarefas do mês']])
             + pontos('Um jeito para cada rotina', '', [
@@ -101,7 +102,7 @@ export default ({ planos }) => [
         corpo: abertura('escolas', 'Quem pagou, quem faltou e quem passou de ano, na mesma ficha.', 'Matrícula, mensalidade, chamada, notas e boletim, da creche ao ensino superior. A secretaria lança uma vez, e o financeiro já enxerga.', '', diario)
             + cena('A semana da secretaria', 'As telas são do sistema, com alunos de exemplo.', [
                 ['escola-chamada', 'Faça a chamada', 'A turma abre com todo mundo presente. O professor toca só em quem faltou, e a porcentagem de presença se atualiza.', 'Chamada de uma turma do 3º ano'],
-                ['escola-notas', 'Lance as notas', 'Prova, trabalho, participação: cada avaliação com o seu peso. A média do bimestre aparece na última coluna.', 'Notas de português do 3º bimestre'],
+                ['escola-notas', 'Lance as notas', 'Prova, trabalho, participação: cada avaliação com o seu peso. A média do bimestre e a do ano ficam ao lado da nota.', 'Notas de português do 3º bimestre'],
                 ['escola-mensalidades', 'Cobre quem atrasou', 'O valor de hoje já vem com multa e juros. O botão Cobrar escreve a mensagem do WhatsApp com o Pix copia e cola.', 'Mensalidades em atraso com o botão Cobrar'],
                 ['escola-diario', 'Conte o dia da creche', 'Comeu, dormiu, chorou, trocou. No fim da tarde, um botão abre o WhatsApp da família com o resumo. A alergia fica sempre à vista da equipe.', 'Diário da creche com alimentação e sono'],
                 ['escola-boletim', 'Entregue o boletim', 'Um por aluno ou a turma inteira, para imprimir ou salvar em PDF. As declarações de matrícula e frequência saem do mesmo lugar.', 'Boletim de um aluno com as médias por matéria']])
@@ -114,10 +115,11 @@ export default ({ planos }) => [
         descricao: 'Contas da casa, parcelas do cartão, compras do mercado, orçamento e metas numa projeção só, para ver o fim do mês com antecedência.',
         corpo: abertura('casa', 'Veja o fim do mês antes que ele chegue.', 'As contas da casa, as parcelas do cartão e a compra do mercado numa projeção só. Dá tempo de mexer no dia 10.', 'Arraste o gasto do mercado e veja o dia 31.', mes)
             + cena('Para onde vai o salário', 'As telas são do sistema, com uma família de exemplo.', [
-                ['casa-painel', 'Abra e veja o mês', 'O que falta pagar, o que falta entrar e o resultado até agora, na primeira tela.', 'Painel do mês com contas a pagar e a receber'],
+                ['casa-painel', 'Abra e veja o mês', 'O que falta pagar, o que falta entrar e o resultado até agora, na primeira tela. Logo abaixo, o ano mês a mês.', 'Painel do mês com contas a pagar e a receber'],
                 ['casa-cartoes', 'Some as faturas', 'Uma compra em dez vezes aparece nas dez faturas. Você sabe hoje quanto do mês que vem já está gasto.', 'Cartões de crédito com o total das faturas em aberto'],
                 ['casa-mercado', 'Guarde a compra do mercado', 'O café subiu? O histórico mostra quanto e em qual mercado ele estava mais barato.', 'Compras de mercado mês a mês, por categoria'],
                 ['casa-orcamento', 'Dê um limite a cada gasto', 'Aluguel, mercado, combustível: o que você planejou ao lado do que aconteceu.', 'Orçado e realizado do mês'],
+                ['casa-projecao', 'Ache o dia mais apertado', 'A linha mostra quanto fica na conta em cada dia dos próximos três meses. Nesta casa, o aperto é em 5 de janeiro, com R$ 4.034,25.', 'Projeção do saldo da casa, dia a dia'],
                 ['casa-metas', 'Junte com data marcada', 'A viagem, a reforma, a reserva. O sistema divide o que falta pelos meses e diz quanto guardar.', 'Metas da família com o progresso']])
             + plano(planos, 'casa', 'O plano da casa', 'Comece por aqui. Se o bico virar negócio, é só ligar outro módulo.')
             + duvidas(fCasa, 'Quer juntar um valor até uma data? <a href="~/calculadoras/#meta">Veja quanto guardar por mês</a>. E o guia ajuda a <a href="~/guias/separar-casa-e-negocio/">separar o dinheiro da casa e o do negócio</a>.')
