@@ -38,7 +38,7 @@ ${tabela(['Você soma ao custo', 'Sobra do preço', 'Um produto de R$ 20,00 sai 
 <p>Lista de devedor na parede, nem pensar. O Código de Defesa do Consumidor, no artigo 42, proíbe expor ou constranger quem deve.</p>
 <h2>Olhe o total uma vez por semana</h2>
 <p>Some tudo o que está na rua e compare com o que você compra de mercadoria. Se o fiado passa do valor de uma compra inteira, você está financiando o bairro com o dinheiro do fornecedor.</p>
-<p>No ERP Valen, o fiado entra direto da venda, cada freguês tem a sua página, e a mensagem do WhatsApp sai com o valor já escrito.</p>`
+<p>Na Vinga, o fiado entra direto da venda, cada freguês tem a sua página, e a mensagem do WhatsApp sai com o valor já escrito.</p>`
     },
     {
         rota: 'caixa-e-competencia/', titulo: 'Caixa e competência: os dois jeitos de olhar o mesmo mês',
@@ -55,7 +55,7 @@ ${tabela(['Regime', 'Dezembro', 'Janeiro', 'Soma'], [['Competência', 'R$ 1.000,
 <p>Para saber se o negócio dá lucro. Se dezembro vendeu bem e recebeu mal, o problema é de cobrança. Se vendeu mal e recebeu bem, porque caíram parcelas antigas, o problema aparece em fevereiro. Só a competência avisa antes.</p>
 <h2>O erro mais comum</h2>
 <p>Misturar os dois na mesma planilha: vendas pela data da nota e despesas pela data do pagamento. O resultado não quer dizer nada. Escolha um regime por relatório e escreva qual é no título.</p>
-<p>No ERP Valen, o Dashboard e o Painel têm um botão que troca entre caixa e competência. No DRE, você escolhe a data que vale.</p>`
+<p>Na Vinga, o Dashboard e o Painel têm um botão que troca entre caixa e competência. No DRE, você escolhe a data que vale.</p>`
     },
     {
         rota: 'mensalidade-atrasada/', titulo: 'Mensalidade atrasada: quanto cobrar e o que a escola não pode fazer',
@@ -73,7 +73,7 @@ ${tabela(['Dias de atraso', 'Multa', 'Juros', 'Total'], [['1', 'R$ 8,40', 'R$ 0,
 <h2>Um calendário que evita susto</h2>
 ${tabela(['Quando', 'O que fazer'], [['3 dias antes', 'Lembrete com o valor e o Pix'], ['No dia seguinte ao vencimento', 'Aviso curto: pode ter sido esquecimento'], ['15 dias', 'Ligação da secretaria, com o valor atualizado'], ['30 dias', 'Proposta de acordo por escrito'], ['Antes da rematrícula', 'Conversa com quem ainda tem parcela aberta']])}
 <p>Fale sempre com o responsável, nunca com a criança.</p>
-<p>No ERP Valen, a multa e os juros do seu contrato ficam nos ajustes da escola, e a lista de atrasados já mostra o valor de hoje. O botão Cobrar escreve a mensagem.</p>
+<p>Na Vinga, a multa e os juros do seu contrato ficam nos ajustes da escola, e a lista de atrasados já mostra o valor de hoje. O botão Cobrar escreve a mensagem.</p>
 <p class="miudo">Este guia explica a regra geral e não substitui a orientação de um advogado. Leia a <a href="https://www.planalto.gov.br/ccivil_03/leis/l9870.htm" rel="noopener">Lei 9.870/1999 no site do Planalto</a>.</p>`
     },
     {
@@ -93,7 +93,7 @@ ${tabela(['Conta', 'Valor', 'Negócio', 'Casa'], [['Internet', 'R$ 130,00', 'R$ 
 <p>No exemplo, 70% do uso é do negócio. A porcentagem exata importa menos do que usar a mesma todo mês.</p>
 <h2>E o que já está misturado?</h2>
 <p>Deixe o passado para trás. Comece no dia 1º do mês que vem, com os saldos daquele dia. Em dois meses você já consegue comparar.</p>
-<p>No ERP Valen, cada lançamento diz a quem pertence. Você pode manter casa e negócio no mesmo sistema e ver um relatório de cada lado.</p>`
+<p>Na Vinga, cada lançamento diz a quem pertence. Você pode manter casa e negócio no mesmo sistema e ver um relatório de cada lado.</p>`
     },
     {
         rota: 'caderno-planilha-ou-sistema/', titulo: 'Caderno, planilha ou sistema: quando vale trocar',
@@ -109,12 +109,12 @@ ${tabela(['O que acontece', 'Quanto custa'], [['Você cobra o mesmo cliente duas
 <p>Se dois desses já aconteceram neste ano, faça a conta: quantas horas por mês vão embora e quanto vale a sua hora. Compare com o preço de um sistema.</p>
 <h2>Antes de escolher um sistema, qualquer um</h2>
 <ul><li>Teste com os seus dados de um mês real. Dado de exemplo sempre funciona.</li><li>Veja se dá para tirar tudo de lá em planilha. Se não dá para sair, pense duas vezes antes de entrar.</li><li>Confira o preço com tudo o que você vai usar, porque o plano da vitrine quase nunca é o seu.</li><li>Peça para quem vai lançar no dia a dia testar também.</li></ul>
-<p>Isso vale para o ERP Valen. O preço de cada módulo está na página de <a href="~/precos/">preços</a>, e o teste é de 14 dias.</p>`
+<p>Isso vale para a Vinga. O preço de cada módulo está na página de <a href="~/precos/">preços</a>, e o teste é de 14 dias.</p>`
     }];
 
 const pagina = t => ({
     rota: 'guias/' + t.rota, titulo: t.titulo, descricao: t.descricao,
-    estruturado: [{ '@context': 'https://schema.org', '@type': 'Article', headline: t.titulo, description: t.descricao, inLanguage: 'pt-BR', datePublished: DATA, author: { '@type': 'Organization', name: 'ERP Valen' } }],
+    estruturado: [{ '@context': 'https://schema.org', '@type': 'Article', headline: t.titulo, description: t.descricao, inLanguage: 'pt-BR', datePublished: DATA, author: { '@type': 'Organization', name: 'Vinga' } }],
     corpo: `<article class="prosa"><a class="voltar" href="~/guias/">Todos os guias</a><h1>${t.titulo}</h1>${t.corpo}
 <p class="acoes">${t.conta ? botao('~/calculadoras/#' + t.conta[0], t.conta[1]) + botao('~/assinar/', TESTAR, 'vazado') : botao('~/precos/', 'Ver o preço do meu plano') + botao('~/assinar/', TESTAR, 'vazado')}</p></article>
 <section class="mais-guias"><h2>Continue por aqui</h2><div class="estante">${TEXTOS.filter(x => x !== t).slice(0, 4).map(x => `<a href="~/guias/${x.rota}"><h3>${x.titulo}</h3><p>${x.descricao}</p></a>`).join('')}</div></section>`

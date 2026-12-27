@@ -1,4 +1,4 @@
-import { din, botao, TESTAR, RAMOS } from '../moldura.mjs';
+import { din, botao, logo, TESTAR, RAMOS } from '../moldura.mjs';
 import { cupomFeira, caderno, recibo, luz, nota, carne, chamada, contrato, mercado } from '../arte.mjs';
 
 // Papéis da mesa: o que entra na folha de dezembro. A soma é a do texto: 1.061,27.
@@ -33,7 +33,7 @@ export default ({ planos }) => ({
   <div class="escolhe" data-ramos role="group" aria-label="Ramo">${planos.ramos.map((r, i) => `<button type="button" data-ramo="${r.id}" aria-pressed="${!i}">${r.nome}</button>`).join('')}</div>
   <div class="quadro">
     <ul class="chaves">${planos.modulos.map(m => `<li><label class="chave"><input type="checkbox" value="${m.id}"${planos.ramos[0].modulos.includes(m.id) ? ' checked' : ''}><span class="liga" aria-hidden="true"></span><strong>${m.nome}</strong>${din(m.preco)}</label></li>`).join('')}</ul>
-    <div class="janela" data-janela><div class="janela-menu" aria-hidden="true"><span class="marca"><i class="centavo"></i>ERP Valen</span><ul></ul></div>
+    <div class="janela" data-janela><div class="janela-menu" aria-hidden="true"><span class="marca">${logo}</span><ul></ul></div>
       <div class="janela-corpo"><div class="ladrilhos" aria-hidden="true"></div>
         <div class="janela-preco"><p>${din(planos.base.preco)} <small>por mês</small></p><a class="botao" data-assinar href="~/assinar/">Testar assim</a></div></div></div>
   </div>

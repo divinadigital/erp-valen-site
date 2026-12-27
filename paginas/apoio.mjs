@@ -99,7 +99,7 @@ const ajuda = planos => {
     const grupos = AJUDA(planos), limpo = t => t.replace(/<[^>]+>/g, '');
     return {
         rota: 'ajuda/', titulo: 'Ajuda', js: ['apoio'], fim: 'Não achou? Pergunte no pedido de teste.',
-        descricao: 'Respostas sobre o teste, contas e bancos, feira, notas fiscais, escola, plano e acesso ao ERP Valen.',
+        descricao: 'Respostas sobre o teste, contas e bancos, feira, notas fiscais, escola, plano e acesso à Vinga.',
         estruturado: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: grupos.flatMap(g => g[1]).map(([, p, r]) => ({ '@type': 'Question', name: p, acceptedAnswer: { '@type': 'Answer', text: limpo(r) } })) }],
         corpo: `<section class="simples"><h1>O que você quer saber?</h1><label class="so-leitor" for="busca">Buscar na ajuda</label><input class="busca" id="busca" type="search" placeholder="Digite uma palavra, como fiado ou boletim" autocomplete="off" data-busca><p class="achou miudo" aria-live="polite" data-achou></p></section>
 <section style="padding-top:0" data-grupos>${grupos.map(([nome, ps]) => `<div class="grupo duas"><h2>${nome}</h2><div class="perguntas">${ps.map(([id, p, r]) => `<details id="${id}"><summary>${p}</summary><div class="resposta"><p>${r}</p></div></details>`).join('')}</div></div>`).join('')}

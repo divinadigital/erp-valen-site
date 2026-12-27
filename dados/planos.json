@@ -1,5 +1,5 @@
 {
-    "leia_me": "Preços, nomes e módulos do ERP Valen. Este é o único lugar para mudar um preço: o painel SaaS, a tela de Módulos e o site leem daqui. Depois de mudar, leve a cópia para o site com: bash scripts/planos-para-o-site.sh <pasta do site>",
+    "leia_me": "Preços, nomes e módulos da Vinga. Este é o único lugar para mudar um preço: o painel SaaS, a tela de Módulos e o site leem daqui. Depois de mudar, leve a cópia para o site com: bash scripts/planos-para-o-site.sh <pasta do site>",
     "teste_dias": 14,
     "base": {
         "id": "financeiro",

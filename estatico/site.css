@@ -1,4 +1,4 @@
-/* ERP Valen, site. Mesa grafite, folha branca, lima; e a papelada do dia a dia por cima. */
+/* Vinga, site. Mesa grafite, folha branca, lima; e a papelada do dia a dia por cima. */
 :root{
   --mesa:#1A1C19;--funda:#131411;--painel:#262824;--painel-2:#30332E;--folha:#FDFEFC;--folha-2:#F0F2ED;--tinta:#161814;--tinta-2:#565B50;--giz:#EEF1EA;--giz-2:#A9AFA1;
   --lima:#B9F23F;--lima-2:#A6E02A;--lima-escura:#426B00;--coral:#FC907B;--ambar:#F4B854;--ceu:#70C7ED;
@@ -33,8 +33,8 @@ main > section,main > article{padding:clamp(4rem,9vw,8.5rem) var(--margem)}
 
 /* ---------------------------------------------------------------- topo */
 .topo{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:1.5rem;height:var(--topo);padding:0 var(--margem);background:var(--funda);view-transition-name:topo}
-.marca{display:inline-flex;align-items:center;gap:.55rem;font-weight:600;font-size:1.22rem;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
-.centavo{width:.95rem;height:.95rem;border-radius:50%;background:var(--lima);box-shadow:inset 0 0 0 2px var(--lima),inset 0 0 0 3px #7fb31a}
+.marca{display:inline-flex;align-items:center;flex:none;color:#fff;text-decoration:none}.logo{width:auto;height:2.75rem}
+.cupom .logo,.topo.aberto .marca{--lima:currentColor}.cupom .logo{height:3.6em;margin:-.4em auto .5em}
 .menu{position:relative;display:flex;align-items:center;gap:.15rem;margin-inline:auto}
 .menu > a,.menu-ramos > button{position:relative;padding:.5rem .95rem;border:0;border-radius:1.4rem;background:none;color:var(--giz);text-decoration:none;font-size:.99rem;white-space:nowrap}
 .menu > a[aria-current],.menu-ramos > button.aqui{color:var(--lima)}
@@ -115,7 +115,7 @@ main > .heroi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
 .chave input:focus-visible + .liga{outline:3px solid var(--lima-escura);outline-offset:2px}.chave input:disabled + .liga{opacity:.45}
 .chave strong{font-weight:550;letter-spacing:-.015em}.chave .din{font-size:.98rem}.chave p{grid-column:2/-1;font-size:.93rem;line-height:1.4;color:var(--tinta-2)}
 .janela{position:sticky;top:calc(var(--topo) + 1.5rem);display:grid;grid-template-columns:12.5rem minmax(0,1fr);min-height:31rem;border-radius:1.7rem;overflow:hidden;background:var(--mesa);color:var(--giz);box-shadow:0 24px 40px -34px rgba(0,0,0,.55)}
-.janela .din i{color:var(--lima);background:none}.janela-menu{padding:1.1rem .8rem;background:var(--funda);font-size:.93rem}.janela-menu .marca{font-size:1rem;margin:0 .5rem 1rem}
+.janela .din i{color:var(--lima);background:none}.janela-menu{padding:1.1rem .8rem;background:var(--funda);font-size:.93rem}.janela-menu .marca{margin:-.2rem .5rem .8rem}.janela-menu .logo{height:1.95rem}
 .janela-menu li{padding:.42rem .75rem;border-radius:1rem;white-space:nowrap;color:#c9cfc0}.janela-menu li.agora{background:var(--lima);color:var(--tinta)}
 .janela-corpo{display:flex;flex-direction:column;padding:1.3rem}.ladrilhos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;align-content:start;flex:1}
 .ladrilho{padding:.85rem 1rem .95rem;border-radius:1.1rem;background:var(--painel)}.ladrilho small{display:block;font-size:.82rem;color:var(--giz-2)}.ladrilho strong{font-weight:500;letter-spacing:-.02em;font-size:1.06rem}.nivel{display:block;height:.35rem;margin-top:.55rem;border-radius:1rem;background:linear-gradient(90deg,var(--lima) var(--v),var(--painel-2) 0)}
@@ -270,7 +270,7 @@ main > .fim,.fim{position:relative;min-height:min(44rem,92svh);display:grid;alig
   .abre-menu{display:inline-flex;align-items:center;min-height:2.6rem;padding:.4rem 1.1rem;border:1.5px solid var(--painel-2);border-radius:1.4rem;background:none;z-index:2}
   .menu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:calc(var(--topo) + 1rem) var(--margem) 2rem;background:var(--lima);color:var(--tinta);overflow-y:auto;clip-path:circle(0 at calc(var(--margem) + .5rem) calc(var(--topo)/2));visibility:hidden;transition:clip-path .55s var(--out),visibility 0s .5s;z-index:1}
   .topo.aberto .menu{clip-path:circle(150% at calc(var(--margem) + .5rem) calc(var(--topo)/2));visibility:visible;transition-delay:0s}
-  .topo.aberto :is(.marca,.abre-menu){color:var(--tinta);z-index:2;position:relative}.topo.aberto .centavo{background:var(--tinta);box-shadow:none}.topo.aberto .abre-menu{border-color:var(--tinta)}.topo.aberto > .botao{visibility:hidden}
+  .topo.aberto :is(.marca,.abre-menu){color:var(--tinta);z-index:2;position:relative}.topo.aberto .abre-menu{border-color:var(--tinta)}.topo.aberto > .botao{visibility:hidden}
   .menu > a{padding:.75rem 0;font-size:1.75rem;letter-spacing:-.035em;color:var(--tinta)!important;border-top:1px solid rgba(22,24,20,.18);border-radius:0;font-weight:500}.menu-pilula,.menu-ramos > button{display:none}
   .ramos{position:static;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 0 1.4rem;background:none;box-shadow:none;opacity:1;visibility:inherit;translate:none}.ramos a{background:var(--tinta)!important;color:var(--giz)}
   main > .heroi{grid-template-columns:minmax(0,1fr);padding-block:2.6rem 3rem}.mesa{height:33rem;margin-top:1rem;max-width:44rem}
@@ -287,7 +287,7 @@ main > .fim,.fim{position:relative;min-height:min(44rem,92svh);display:grid;alig
   .passos,.conta,.estante,.pontos,.niveis div{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:620px){
-  body{font-size:1rem}.topo{gap:.7rem}.topo > .botao{padding:.4rem 1rem;font-size:.92rem}.topo > .botao i{display:none}.marca{font-size:1.12rem}.heroi .acoes .botao,.abertura .acoes .botao,.fim .acoes .botao{flex:1 1 100%}
+  body{font-size:1rem}.topo{gap:.7rem}.topo > .botao{padding:.4rem 1rem;font-size:.92rem}.topo > .botao i{display:none}.topo .logo{height:2.45rem}.heroi .acoes .botao,.abertura .acoes .botao,.fim .acoes .botao{flex:1 1 100%}
   .mesa{height:36rem;--pt:10.5px}.caixa{width:100%;min-height:19.4rem;padding:1.2rem 1.3rem 1.05rem}
   .solto{left:var(--msx);top:var(--msy)}.solto.lancado{left:var(--mx);top:var(--my);rotate:var(--mr)}
   .ramos{grid-template-columns:1fr}.escolhe{width:auto}.escolhe button{padding:.55rem .95rem;font-size:.95rem}
@@ -302,7 +302,7 @@ main > .fim,.fim{position:relative;min-height:min(44rem,92svh);display:grid;alig
   @view-transition{navigation:none}
   html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}.cena-passos li{opacity:1}
 }
-@media (max-width:359px){.topo{gap:.45rem}.topo > .botao{padding:.4rem .75rem;font-size:.86rem}.abre-menu{padding:.4rem .75rem;font-size:.9rem}.marca{font-size:1.02rem;gap:.4rem}.prosa table{font-size:.8rem}.bloco-recibo{--pt:11.5px}}
+@media (max-width:359px){.topo{gap:.45rem}.topo > .botao{padding:.4rem .75rem;font-size:.86rem}.abre-menu{padding:.4rem .75rem;font-size:.9rem}.topo .logo{height:2.2rem}.prosa table{font-size:.8rem}.bloco-recibo{--pt:11.5px}}
 @media (min-width:360px){.prosa td.n{white-space:nowrap}}
 
 @media (min-width:1081px) and (max-width:1260px){.livro li{grid-template-columns:1fr;gap:.15rem}.livro .sobrou .din{font-size:1.25rem}}

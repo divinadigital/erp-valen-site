@@ -1,6 +1,6 @@
-# Site do ERP Valen
+# Site da Vinga
 
-Site de vendas do ERP Valen: páginas por ramo, montador de plano com preço na hora, calculadoras, guias, ajuda e pedido de teste. Feito em HTML, CSS e JavaScript, sem biblioteca nenhuma. Os desenhos também são código.
+Site de vendas da Vinga: páginas por ramo, montador de plano com preço na hora, calculadoras, guias, ajuda e pedido de teste. Feito em HTML, CSS e JavaScript, sem biblioteca nenhuma. Os desenhos também são código.
 
 Endereço: https://divinadigital.github.io/erp-valen-site/
 
