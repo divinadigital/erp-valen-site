@@ -10,8 +10,8 @@ const SAIDAS = [['DRE por categoria', 'Tela e planilha CSV'], ['Receitas e despe
 const contadores = {
     rota: 'contadores/', titulo: 'Para contadores', js: ['apoio'], fim: 'Comece por um cliente que ainda manda foto de caderno.',
     descricao: 'Um usuário seu no sistema do cliente: DRE, fluxo de caixa, extrato conciliado e as notas do mês num lugar só, em regime de caixa ou de competência.',
-    corpo: `<section class="com-objeto"><div><h1>Um acesso seu no sistema do cliente.</h1><p>O cliente cria um usuário para você, com a sua senha. O extrato, as notas e os relatórios do mês ficam lá, e você consulta sem esperar a pasta chegar.</p>
-  <p class="acoes">${botao('~/assinar/', 'Pedir teste para um cliente')}${botao('~/modulos/', 'Ver os módulos', 'vazado')}</p></div>
+    corpo: `<section class="com-objeto"><div><h1>Um acesso seu no sistema do cliente.</h1><p>O cliente cria um usuário com senha para você, ou só um link de leitura na tela Meu contador. O extrato, as notas e os comprovantes do mês ficam lá, e você baixa sem esperar a pasta chegar.</p>
+  <p class="acoes">${botao('~/assinar/', 'Pedir teste para um cliente')}${botao('~/contabilidade/', 'Vinga para o escritório', 'vazado')}</p></div>
   <div class="regime" data-regime><div class="escolhe escuro" role="group" aria-label="Regime"><button type="button" data-ramo="competencia" aria-pressed="true">Competência</button><button type="button" data-ramo="caixa" aria-pressed="false">Caixa</button></div>
     <div class="livro">${mes('dez', 'Dezembro')}${mes('jan', 'Janeiro')}</div><p class="miudo" data-frase aria-live="polite">Cada valor fica no mês em que aconteceu. Troque o regime e veja o mês mudar.</p></div></section>
 <section class="folha duas"><div class="abre"><h2>O que sai do sistema</h2><p>Conforme o relatório, você filtra por período, banco, categoria e a quem o gasto pertence: empresa ou casa.</p></div>

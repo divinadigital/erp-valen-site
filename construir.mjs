@@ -13,6 +13,7 @@ const AQUI = import.meta.dirname, SAIDA = join(AQUI, 'publico');
 export async function construir({ saida = SAIDA, troca = {} } = {}) {
     const carimbo = '?c=' + Date.now(), traz = f => import(pathToFileURL(join(AQUI, f)).href + carimbo);
     const planos = JSON.parse(readFileSync(join(AQUI, 'dados/planos.json'), 'utf8')), site = { ...JSON.parse(readFileSync(join(AQUI, 'dados/site.json'), 'utf8')), ...troca };
+    planos.modulos = planos.modulos.filter(m => !(site.modulos_em_espera || []).includes(m.id));
     const { moldura } = await traz('moldura.mjs');
     const paginas = [];
     for (const f of readdirSync(join(AQUI, 'paginas')).filter(f => f.endsWith('.mjs')).sort()) {

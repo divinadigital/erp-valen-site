@@ -66,6 +66,38 @@
             "itens": ["Venda no celular, com ou sem internet", "Pix na tela e caderneta de fiado", "Lucro e perda de cada dia"]
         },
         {
+            "id": "transporte",
+            "nome": "Transporte",
+            "preco": 39,
+            "icone": "fa-truck",
+            "resumo": "Carreta, caminhão, van ou Fiorino: saiba se o frete compensa e quanto sobrou de cada viagem.",
+            "itens": ["Frete oferecido, piso da ANTT e o seu custo lado a lado", "Lucro de cada viagem, por veículo e por km", "Celular do motorista, com ou sem sinal", "Estadia, saldo do frete e fechamento de entregas"]
+        },
+        {
+            "id": "restaurante",
+            "nome": "Restaurante",
+            "preco": 39,
+            "icone": "fa-utensils",
+            "resumo": "Mesas, balcão, cozinha e entrega no mesmo lugar, com o cardápio no tablet, no celular do cliente e na TV.",
+            "itens": ["Mapa das mesas ao vivo e mapa de calor de quanto cada uma rende", "Cardápio no tablet, no QR da mesa e na TV, sempre com o preço de agora", "Link próprio de pedidos para entrega e retirada, sem comissão", "Caixa, ficha técnica e quanto sobra em cada canal"]
+        },
+        {
+            "id": "apps_entrega",
+            "nome": "iFood e outros apps",
+            "preco": 29,
+            "icone": "fa-mobile-screen",
+            "resumo": "iFood, 99Food, Keeta e outros caem no mesmo quadro do restaurante. Cada aplicativo precisa autorizar a sua loja.",
+            "itens": ["Pedidos de todos os aplicativos em uma tela", "Comissão e repasse de cada um no financeiro", "Usa junto com o módulo Restaurante"]
+        },
+        {
+            "id": "contabilidade",
+            "nome": "Contabilidade",
+            "preco": 39,
+            "icone": "fa-calculator",
+            "resumo": "Para escritórios: normas novas, prazos do mês e clientes no mesmo lugar.",
+            "itens": ["Lê o Diário Oficial e mostra quais clientes cada norma atinge", "Prazos do mês com as datas da agenda da Receita Federal", "Celular do cliente para mandar documentos e pagar guias", "Honorários, tempo gasto e quanto sobra em cada cliente"]
+        },
+        {
             "id": "escola",
             "nome": "Escola",
             "preco": 39,
@@ -129,11 +161,32 @@
             "modulos": ["escola", "notas_fiscais", "planejamento"]
         },
         {
+            "id": "restaurante",
+            "nome": "Restaurante e alimentação",
+            "icone": "fa-utensils",
+            "resumo": "Restaurantes, lanchonetes, bares, pizzarias, cafés e cozinhas só de entrega.",
+            "modulos": ["restaurante", "notas_fiscais", "planejamento"]
+        },
+        {
+            "id": "transporte",
+            "nome": "Transporte e entregas",
+            "icone": "fa-truck",
+            "resumo": "Carreteiros, caminhoneiros, fretes, mudanças e entregas com van ou Fiorino.",
+            "modulos": ["transporte", "notas_fiscais", "planejamento"]
+        },
+        {
             "id": "casa",
             "nome": "Casa e família",
             "icone": "fa-house",
             "resumo": "Contas da casa, cartões, compras de mercado, metas e orçamento.",
             "modulos": ["planejamento", "mercado"]
+        },
+        {
+            "id": "contabilidade",
+            "nome": "Contabilidade",
+            "icone": "fa-calculator",
+            "resumo": "Escritórios de contabilidade e contadores autônomos.",
+            "modulos": ["contabilidade", "notas_fiscais", "contratos"]
         },
         {
             "id": "outro",

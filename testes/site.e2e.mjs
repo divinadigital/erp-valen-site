@@ -9,7 +9,8 @@ import { abrir, espera } from './navegador.mjs';
 const parte = process.argv[2] || '', quer = p => !parte || parte === p;
 let certos = 0; const ruins = [];
 const ok = (nome, cond, extra = '') => { if (cond) certos++; else { ruins.push(nome); console.log('FALHOU', nome, extra); } };
-const planos = JSON.parse(readFileSync(join(import.meta.dirname, '../dados/planos.json'), 'utf8')), preco = ids => planos.base.preco + ids.reduce((s, id) => s + planos.modulos.find(m => m.id === id).preco, 0);
+const planos = JSON.parse(readFileSync(join(import.meta.dirname, '../dados/planos.json'), 'utf8')), espera_ = JSON.parse(readFileSync(join(import.meta.dirname, '../dados/site.json'), 'utf8')).modulos_em_espera || [], preco = ids => planos.base.preco + ids.reduce((s, id) => s + planos.modulos.find(m => m.id === id).preco, 0);
+planos.modulos = planos.modulos.filter(m => !espera_.includes(m.id));
 const reais = n => 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
 const sobe = async (pasta, troca) => { await construir({ saida: pasta, troca }); const s = servir(0, pasta); await new Promise(r => s.listening ? r() : s.once('listening', r)); return { s, url: `http://127.0.0.1:${s.address().port}/`, fecha: () => { s.closeAllConnections?.(); s.close(); } }; };
 const pasta = () => mkdtempSync(join(tmpdir(), 'site-teste-'));
@@ -20,8 +21,8 @@ const mapa = readFileSync(join(import.meta.dirname, '../dados/site.json'), 'utf8
 const rotas = (await (await fetch(site.url + 'sitemap.xml')).text()).match(/<loc>[^<]+/g).map(l => l.slice(5).replace(base, ''));
 
 if (quer('paginas')) {
-    ok('todas as páginas estão no mapa', rotas.length >= 21, rotas.length);
-    for (const [w, h, celular] of [[1366, 768], [1140, 760], [820, 1100], [390, 800, true], [320, 640, true]]) {
+    ok('todas as páginas estão no mapa', rotas.length >= 24, rotas.length);
+    await Promise.all([[1366, 768], [1140, 760], [820, 1100], [390, 800, true], [320, 640, true]].map(async ([w, h, celular]) => {   // uma aba por largura, ao mesmo tempo
         const aba = await nav.aba({ w, h, celular });
         for (const r of [...rotas, 'nao-existe/']) {
             aba.erros.length = 0; await aba.vai(site.url + r); await espera(120);
@@ -34,7 +35,7 @@ if (quer('paginas')) {
             const erros = aba.erros.filter(e => !(r === 'nao-existe/' && /404/.test(e))); ok(nome + ': sem erros', !erros.length, erros);
         }
         await aba.fecha();
-    }
+    }));
 }
 
 if (quer('preco')) {
@@ -64,7 +65,7 @@ if (quer('preco')) {
 if (quer('contas')) {
     const aba = await nav.aba({ calmo: true }), CERTAS = { 'preco-de-venda': 'R$ 36,36', 'lucro-da-feira': 'R$ 395,91', maquininha: 'R$ 104,71', 'hora-de-trabalho': 'R$ 60,26', 'ponto-de-equilibrio': 'R$ 10.416,00', inadimplencia: 'R$ 9.072,00', meta: 'R$ 650,00' };
     for (const [id, valor] of Object.entries(CERTAS)) {
-        await aba.vai(`${site.url}calculadoras/#${id}`); await espera(120);
+        await aba.vai(`${site.url}calculadoras/?${id}#${id}`); await espera(120);
         const d = await aba.js(LIMPO + `const c = q('[data-conta]:not([hidden])'); return { id: c.id, n: qa('[data-conta]:not([hidden])').length, v: limpo(c.querySelector('.grande').textContent), aberto: q('[data-calculos] [aria-pressed=true]').dataset.ramo }`);
         ok('conta ' + id, d.id === id && d.n === 1 && d.aberto === id && d.v === valor, JSON.stringify(d));
     }
@@ -115,7 +116,7 @@ if (quer('resto')) {
     await aba.vai(site.url + 'contadores/'); await espera(100);
     d = await aba.js(LIMPO + `const s = () => qa('.livro .sobrou .din').map(e => limpo(e.textContent)), a = s(); q('[data-ramo=caixa]').click(); await dorme(50); return { a, b: s(), itens: qa('.livro li').length }`); ok('contadores: caixa e competência', d.a.join() === 'R$ 1.000,00,R$ 0,00' && d.b.join() === '-R$ 800,00,R$ 1.800,00' && d.itens === 3, JSON.stringify(d));
     await aba.vai(site.url + 'seguranca/'); await espera(300); d = await aba.js(LIMPO + `const n = () => qa('.gaveta.aberta').length, a = n(); qa('.gaveta button')[3].click(); const b = [n(), qa('.gaveta button')[3].getAttribute('aria-expanded')]; qa('.gaveta button')[3].click(); return { a, b, c: n() }`); ok('segurança: uma gaveta por vez', d.a === 1 && d.b[0] === 1 && d.b[1] === 'true' && d.c === 0, JSON.stringify(d));
-    for (const [r, teste] of [['comercio-e-feira/', `const a = limpo(q('.legenda-objeto .din').textContent); qa('[data-fiado] button').find(b => b.getAttribute('aria-pressed') !== 'true').click(); await dorme(40); return a !== limpo(q('.legenda-objeto .din').textContent)`], ['servicos-e-autonomos/', `q('[data-carimbar]').click(); await dorme(80); return limpo(q('.legenda-objeto .din').textContent) === 'R$ 480,00'`], ['escolas-e-cursos/', `const a = q('[data-resumo]').textContent; qa('[data-chamada] button')[0].click(); await dorme(40); return a !== q('[data-resumo]').textContent`], ['casa-e-familia/', `const a = limpo(q('[data-mes-casa] .din').textContent), i = q('[data-mes-casa] input'); i.value = i.max; i.dispatchEvent(new Event('input', { bubbles: true })); await dorme(40); return a !== limpo(q('[data-mes-casa] .din').textContent)`]]) { await aba.vai(site.url + r); await espera(150); ok(r + ' objeto responde', await aba.js(LIMPO + teste)); }
+    for (const [r, teste] of [['comercio-e-feira/', `const a = limpo(q('.legenda-objeto .din').textContent); qa('[data-fiado] button').find(b => b.getAttribute('aria-pressed') !== 'true').click(); await dorme(40); return a !== limpo(q('.legenda-objeto .din').textContent)`], ['servicos-e-autonomos/', `q('[data-carimbar]').click(); await dorme(80); return limpo(q('.legenda-objeto .din').textContent) === 'R$ 480,00'`], ['escolas-e-cursos/', `const a = q('[data-resumo]').textContent; qa('[data-chamada] button')[0].click(); await dorme(40); return a !== q('[data-resumo]').textContent`], ['transporte-e-entregas/', `const i = q('[data-frete] input'), poe = async v => { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); await dorme(40); return q('[data-frase]').textContent + ' ' + limpo(q('.legenda-objeto .din').textContent); }; return (await poe(5900)) === 'Sobra R$ 55,29' && (await poe(5000)) === 'Falta R$ 736,71' && /Abaixo do piso/.test(q('[data-recado]').textContent) && (await poe(6600)) === 'Sobra R$ 671,29'`], ['restaurante-e-alimentacao/', `const v = () => limpo(q('.legenda-objeto .din').textContent), c = qa('.cadeira'); c.filter(b => b.getAttribute('aria-pressed') === 'true').forEach(b => b.click()); await dorme(750); const um = v(); c.filter(b => b.getAttribute('aria-pressed') !== 'true').slice(0, 3).forEach(b => b.click()); await dorme(750); const quatro = v(); q('[data-servico]').click(); await dorme(750); return um === 'R$ 349,80' && quatro === 'R$ 87,45' && v() === 'R$ 79,50'`], ['contabilidade/', `const n = qa('[data-radar] button'); n[2].click(); await dorme(60); return q('[data-atingidos]').textContent === '4' && qa('.fichas .atinge').length === 4 && n.filter(b => b.getAttribute('aria-pressed') === 'true').length === 1`], ['casa-e-familia/', `const a = limpo(q('[data-mes-casa] .din').textContent), i = q('[data-mes-casa] input'); i.value = i.max; i.dispatchEvent(new Event('input', { bubbles: true })); await dorme(40); return a !== limpo(q('[data-mes-casa] .din').textContent)`]]) { await aba.vai(site.url + r); await espera(150); ok(r + ' objeto responde', await aba.js(LIMPO + teste)); }
     ok('sem erros com movimento reduzido', !aba.erros.length, aba.erros); await aba.fecha();
 
     // Teclado: menu Para quem, Escape e foco visível.
@@ -129,7 +130,7 @@ if (quer('resto')) {
         d = await p.js(`const c = document.querySelector('.fim .moedas'), k = c.getContext('2d'), R = c.getBoundingClientRect(), e = c.width / R.width, b = document.querySelector('.fim-texto').getBoundingClientRect(), t = k.getImageData(0, 0, c.width, Math.floor((b.bottom - R.top) * e)).data, f = k.getImageData(0, c.height - 30, c.width, 30).data, n = x => { let s = 0; for (let i = 3; i < x.length; i += 4) if (x[i] > 40) s++; return s; }; return { texto: n(t), fundo: n(f) }`);
         ok(`moedas abaixo do texto em ${w}${calmo ? ' sem movimento' : ''}`, d.texto < 1500 && d.fundo > 1000, JSON.stringify(d)); await p.fecha();
     }
-    const s = await nav.aba({ semJs: true }); await s.vai(site.url); await espera(400); await s.cdp('Emulation.setScriptExecutionDisabled', { value: false }); ok('sem JavaScript o texto e a mesa aparecem', await s.js(`return !document.documentElement.classList.contains('js') && getComputedStyle(document.querySelector('.mesa')).visibility === 'visible' && document.querySelectorAll('.portas a').length === 4`)); await s.fecha();
+    const s = await nav.aba({ semJs: true }); await s.vai(site.url); await espera(400); await s.cdp('Emulation.setScriptExecutionDisabled', { value: false }); ok('sem JavaScript o texto e a mesa aparecem', await s.js(`return !document.documentElement.classList.contains('js') && getComputedStyle(document.querySelector('.mesa')).visibility === 'visible' && document.querySelectorAll('.portas a').length === 7`)); await s.fecha();
 }
 
 await nav.fechar(); site.fecha();

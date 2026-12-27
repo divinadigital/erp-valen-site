@@ -68,3 +68,39 @@ if (casa) {
     campo.addEventListener('input', () => muda()); muda();
     if (!parado) aoVer(casa, () => { linha.style.strokeDasharray = linha.getTotalLength(); linha.animate([{ strokeDashoffset: linha.getTotalLength() }, { strokeDashoffset: 0 }], { duration: 1500, easing: 'cubic-bezier(.4,0,.2,1)' }).finished.then(() => { linha.style.strokeDasharray = ''; }); area.animate([{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }], 1700); ponto.animate([{ opacity: 0 }, { opacity: 0, offset: .85 }, { opacity: 1 }], 1600); });
 }
+
+/* Transporte: arrastar o caminhão muda a oferta. O custo da viagem é o do sistema: gastos fixos mais a comissão do motorista. */
+const frete = $('[data-frete]');
+if (frete) {
+    const campo = $('input', frete), frase = $('[data-frase]'), recado = $('[data-recado]'), placa = $('[data-oferta]', frete), { piso, custo, comissao } = Object.fromEntries(['piso', 'custo', 'comissao'].map(k => [k, +frete.dataset[k]])), redondo = n => 'R$ ' + n.toLocaleString('pt-BR');
+    const mostra = () => {
+        const v = +campo.value, sobra = Math.round((v * (1 - comissao) - custo) * 100) / 100, falta = sobra < 0;
+        frete.style.setProperty('--p', (v - campo.min) / (campo.max - campo.min)); frete.classList.toggle('falta', falta); placa.textContent = redondo(v); frase.textContent = falta ? 'Falta' : 'Sobra'; poeDinheiro(legenda, Math.abs(sobra));
+        recado.textContent = v < piso ? 'Abaixo do piso da ANTT, e não paga a viagem.' : falta ? 'Passa do piso da ANTT, mas não paga a viagem.' : `Paga a viagem e deixa ${Math.max(1, Math.round(sobra / v * 100))}% com você.`;
+        campo.setAttribute('aria-valuetext', `${redondo(v)}, ${falta ? 'falta' : 'sobra'} ${legenda.textContent}`);
+    };
+    let mexeu = false; campo.addEventListener('input', () => { mexeu = true; mostra(); });
+    if (!parado) espera(1300).then(() => {   // um exemplo: pedir mais e ver o que muda
+        const inicio = performance.now(), de = +campo.value, passo = agora => { if (mexeu) return; const t = Math.min(1, (agora - inicio) / 1500), k = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2; campo.value = de + (6600 - de) * k; mostra(); if (t < 1) requestAnimationFrame(passo); };
+        requestAnimationFrame(passo);
+    });
+}
+
+/* Restaurante: cada cadeira ocupada divide a conta; o serviço é opcional. */
+const mesaConta = $('[data-mesa-conta]');
+if (mesaConta) {
+    const lugares = $$('.cadeira', mesaConta), servico = $('[data-servico]', mesaConta), quantos = $('[data-quantos]'), CONTA = 318; let mexeu = false; legenda.dataset.n = 174.9;
+    const refaz = () => { const n = lugares.filter(c => c.getAttribute('aria-pressed') === 'true').length; quantos.textContent = n === 1 ? '1 pessoa paga' : `${n} pessoas, cada uma paga`; rolaDinheiro(legenda, Math.round(CONTA * (servico.getAttribute('aria-pressed') === 'true' ? 1.1 : 1) / n * 100) / 100); };
+    const vira = b => { const ligada = b.getAttribute('aria-pressed') === 'true'; if (ligada && b !== servico && lugares.filter(c => c.getAttribute('aria-pressed') === 'true').length === 1) return; b.setAttribute('aria-pressed', !ligada); refaz(); };
+    mesaConta.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { mexeu = true; vira(b); } });
+    if (!parado) (async () => { for (const i of [2, 5]) { await espera(i === 2 ? 1300 : 450); if (mexeu) return; vira(lugares[i]); } })();
+}
+
+/* Contabilidade: a norma tocada acende as fichas dos clientes que ela atinge. */
+const radar = $('[data-radar]');
+if (radar) {
+    const normas = $$('button', radar), fichas = $$('.fichas li', radar), total = $('[data-atingidos]'); let mexeu = false;
+    const abre = b => { const quem = b.dataset.atinge.split(',').map(Number); normas.forEach(n => n.setAttribute('aria-pressed', n === b)); fichas.forEach((f, i) => { f.style.transitionDelay = parado ? '' : i * 35 + 'ms'; f.classList.toggle('atinge', quem.includes(i)); }); total.textContent = quem.length; };
+    radar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { mexeu = true; abre(b); } });
+    if (!parado) espera(1500).then(() => { if (!mexeu) abre(normas[1]); });
+}

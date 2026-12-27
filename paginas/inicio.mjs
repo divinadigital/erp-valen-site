@@ -1,5 +1,5 @@
 import { din, botao, logo, TESTAR, RAMOS } from '../moldura.mjs';
-import { cupomFeira, caderno, recibo, luz, nota, carne, chamada, contrato, mercado } from '../arte.mjs';
+import { cupomFeira, caderno, recibo, luz, nota, carne, chamada, contrato, mercado, posto, canhoto, comanda, cartaoDaMesa, jornal, folhinha } from '../arte.mjs';
 
 // Papéis da mesa: o que entra na folha de dezembro. A soma é a do texto: 1.061,27.
 // Cada um tem o lugar de quem já foi lançado (enfiado atrás da folha) e o lugar solto; no celular, outros dois.
@@ -10,11 +10,13 @@ const PAPEIS = [
     ['fornecedor', 'Peixe do fornecedor', -420, nota(), 'x:8%;y:66%;r:4deg;sx:0%;sy:68%;sr:8deg;mx:-3%;my:19%;mr:-7deg;msx:-4%;msy:23%'],
     ['fiado', 'Fiado da Dona Lúcia', 58, caderno([['Seu Nilo', '44,00', 'pago'], ['Dona Lúcia', '58,00'], ['Tereza', '12,50']]), 'x:44%;y:20%;r:-3deg;sx:41%;sy:10%;sr:2deg;mx:26%;my:11%;mr:2deg;msx:25%;msy:7%']];
 const total = PAPEIS.reduce((s, p) => s + p[2], 0);
-const objetos = { comercio: [cupomFeira(), caderno([['Dona Lúcia', '58,00'], ['Seu Nilo', '44,00', 'pago'], ['Tereza', '12,50'], ['Rosa', '86,00', 'pago']])], servicos: [contrato(), recibo('<span class="carimbo">Recebido</span>')], escolas: [chamada(), carne('10', '10/12', '420,00')], casa: [mercado(), luz()] };
+const objetos = { comercio: [cupomFeira(), caderno([['Dona Lúcia', '58,00'], ['Seu Nilo', '44,00', 'pago'], ['Tereza', '12,50'], ['Rosa', '86,00', 'pago']])], servicos: [contrato(), recibo('<span class="carimbo">Recebido</span>')], escolas: [chamada(), carne('10', '10/12', '420,00')], casa: [mercado(), luz()],
+    transporte: [posto(), canhoto()], restaurante: [comanda(), cartaoDaMesa()], contabilidade: [jornal(['<strong>Folha: muda a data de envio</strong>']), folhinha()] };
+const porta = (r, aberta) => `<a class="porta cor-${r.id}${aberta ? ' padrao' : ''}" href="~/${r.rota}"><span class="objeto" aria-hidden="true">${objetos[r.id].map((o, i) => `<span class="${i ? 'frente' : 'tras'}">${o}</span>`).join('')}</span><h3>${r.nome}</h3><p>${r.frase}</p></a>`;
 
 export default ({ planos }) => ({
     rota: '', titulo: 'cada centavo conta', js: ['inicio'],
-    descricao: 'Sistema financeiro por módulos para comércio, feira, serviços, escolas e casa. A partir de R$ 49,00 por mês, com 14 dias de teste grátis.',
+    descricao: 'Sistema financeiro por módulos para comércio, restaurante, transporte, serviços, escolas, contabilidade e casa. A partir de R$ 49,00 por mês, com 14 dias de teste grátis.',
     corpo: `<section class="heroi">
   <div><h1>Cada centavo conta<span class="ponto" aria-hidden="true"></span><span class="so-leitor">.</span></h1>
     <p class="chamada">Vendas, contas, mensalidades e notas fiscais no mesmo sistema, com o que sobrou no mês sempre à vista. Você liga os módulos do seu ramo e paga só por eles.</p>
@@ -40,7 +42,8 @@ export default ({ planos }) => ({
 </section>
 
 <section><div class="abre"><h2>Qual é a sua rotina?</h2></div>
-  <div class="portas">${RAMOS.map(r => `<a class="porta cor-${r.id}" href="~/${r.rota}"><span class="objeto" aria-hidden="true">${objetos[r.id].map((o, i) => `<span class="${i ? 'frente' : 'tras'}">${o}</span>`).join('')}</span><h3>${r.nome}</h3><p>${r.frase}</p></a>`).join('')}</div>
+  <div class="portas">${RAMOS.slice(0, 4).map((r, i) => porta(r, !i)).join('')}</div>
+  <div class="portas">${RAMOS.slice(4).map((r, i) => porta(r, i === 2)).join('')}</div>
 </section>
 
 <section class="confere"><div><h2>Faltaram 9 centavos. Você vê onde.</h2>

@@ -8,8 +8,11 @@ export const botao = (href, texto, classe = '') => `<a class="botao${classe ? ' 
 export const TESTAR = 'Testar 14 dias grátis';
 export const RAMOS = [
     { id: 'comercio', rota: 'comercio-e-feira/', nome: 'Comércio e feira', frase: 'Pese, cobre no Pix, anote o fiado e feche a feira com o lucro do dia.' },
+    { id: 'restaurante', rota: 'restaurante-e-alimentacao/', nome: 'Restaurante e alimentação', frase: 'Mesa, cozinha, entrega e caixa no mesmo pedido.' },
+    { id: 'transporte', rota: 'transporte-e-entregas/', nome: 'Transporte e entregas', frase: 'Saiba se o frete compensa e quanto sobrou de cada viagem.' },
     { id: 'servicos', rota: 'servicos-e-autonomos/', nome: 'Serviços e autônomos', frase: 'Contrato assinado vira cobrança todo mês, com a nota no mesmo lugar.' },
     { id: 'escolas', rota: 'escolas-e-cursos/', nome: 'Escolas e cursos', frase: 'Quem pagou, quem faltou e quem passou, da creche à faculdade.' },
+    { id: 'contabilidade', rota: 'contabilidade/', nome: 'Contabilidade', frase: 'A norma que saiu hoje, com os clientes que ela atinge.' },
     { id: 'casa', rota: 'casa-e-familia/', nome: 'Casa e família', frase: 'As contas, o cartão e o mercado do mês num orçamento só.' }];
 const MENU = [['modulos/', 'Módulos'], ['precos/', 'Preços'], ['calculadoras/', 'Calculadoras'], ['guias/', 'Guias'], ['ajuda/', 'Ajuda']];
 
@@ -55,7 +58,7 @@ ${estruturado.map(e => `<script type="application/ld+json">${JSON.stringify(e).r
   <nav class="menu" id="menu" aria-label="Principal">
     <span class="menu-pilula" aria-hidden="true"></span>
     <div class="menu-ramos"><button type="button" aria-expanded="false" aria-controls="ramos"${ramo ? ' class="aqui"' : ''}>Para quem</button>
-      <div class="ramos" id="ramos">${RAMOS.map(r => `<a href="~/${r.rota}" class="cor-${r.id}"${ramo === r ? ' aria-current="page"' : ''}><strong>${r.nome}</strong><span>${r.frase}</span></a>`).join('')}</div></div>
+      <div class="ramos" id="ramos">${RAMOS.map(r => `<a href="~/${r.rota}" class="cor-${r.id}"${ramo === r ? ' aria-current="page"' : ''}><strong>${r.nome}</strong><span>${r.frase}</span></a>`).join('')}<a href="~/precos/" class="outro-ramo"><strong>Outro ramo</strong><span>Comece pelo Financeiro e ligue só o que você usa.</span></a></div></div>
     ${MENU.map(([r, t]) => `<a href="~/${r}"${aqui(r) ? ' aria-current="page"' : ''}>${t}</a>`).join('\n    ')}
     ${site.entrar ? `<a href="${h(site.entrar)}">Entrar</a>` : ''}
   </nav>

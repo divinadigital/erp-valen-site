@@ -85,6 +85,7 @@ if (janela) {
     const TELA = {   // nome no menu, ladrilho, valor e, quando faz sentido, a barra
         planejamento: ['Metas', 'Reserva', '62% guardado', 62], analise: ['Análises', 'Margem do mês', '34%', 34], contratos: ['Contratos', 'Vencem nesta semana', '3 parcelas'],
         notas_recebidas: ['Notas recebidas', 'Para conferir', '2 notas'], notas_fiscais: ['Emitir notas', 'Última emitida', 'NFC-e 1.027'], feira: ['Feira', 'Lucro de hoje', 'R$ 395,50'],
+        transporte: ['Transporte', 'Sobrou da viagem', 'R$ 820,69'], restaurante: ['Restaurante', 'Conta da mesa 2', 'R$ 349,80'], contabilidade: ['Contabilidade', 'Entregas do mês', '71 de 81', 88],
         escola: ['Escola', 'Em atraso', '7 alunos'], patinacao: ['Patinação', 'Patins livres', '4 pares'], projetos: ['Projetos', 'Loja virtual', '50% pronto', 50],
         mercado: ['Mercado', 'Café, em 6 meses', 'subiu 8%'], assistente: ['Assistente', 'Boleto lido', 'R$ 211,23'] };
     const menu = $('.janela-menu ul', janela), corpo = $('.ladrilhos', janela), preco = $('.janela-preco .din', janela), chaves = $$('.chaves input'), assinar = $('[data-assinar]', janela);

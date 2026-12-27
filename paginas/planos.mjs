@@ -1,8 +1,8 @@
 // Módulos e preços: o mesmo plano, visto como lista e como cupom que imprime. Nomes e valores vêm de dados/planos.json.
 import { din, botao, logo, TESTAR, RAMOS, perguntas } from '../moldura.mjs';
 
-const FOTO = { financeiro: 'receber', planejamento: 'casa-projecao', analise: 'analises', contratos: 'contratos', notas_fiscais: 'nfse', feira: 'vender', escola: 'escola-chamada', patinacao: 'patinacao', projetos: 'projeto', mercado: 'casa-mercado' };
-const TIRA = [['fiado', 'Caderneta de fiado'], ['casa-grafico', 'Receitas e despesas do ano'], ['escola-mensalidades', 'Mensalidades em atraso'], ['casa-projecao', 'Projeção de caixa'], ['contratos', 'Contratos'], ['feira-resultado', 'Vendas e lucro de cada feira'], ['escola-notas', 'Notas da turma'], ['analises', 'Saúde do negócio'], ['casa-cartoes', 'Cartões de crédito'], ['projeto', 'Cronograma do projeto'], ['modulos', 'Liga e desliga dos módulos']];
+const FOTO = { financeiro: 'receber', planejamento: 'casa-projecao', analise: 'analises', contratos: 'contratos', notas_fiscais: 'nfse', feira: 'vender', transporte: 'frete-conta', restaurante: 'mesa-mapa', contabilidade: 'contab-radar', escola: 'escola-chamada', patinacao: 'patinacao', projetos: 'projeto', mercado: 'casa-mercado' };
+const TIRA = [['fiado', 'Caderneta de fiado'], ['mesa-mapa', 'Mesas do restaurante'], ['frete-espera', 'Espera do caminhão, já em reais'], ['casa-grafico', 'Receitas e despesas do ano'], ['escola-mensalidades', 'Mensalidades em atraso'], ['casa-projecao', 'Projeção de caixa'], ['contratos', 'Contratos'], ['contab-prazos', 'Prazos de cada cliente do escritório'], ['feira-resultado', 'Vendas e lucro de cada feira'], ['escola-notas', 'Notas da turma'], ['analises', 'Saúde do negócio'], ['casa-cartoes', 'Cartões de crédito'], ['projeto', 'Cronograma do projeto'], ['modulos', 'Liga e desliga dos módulos']];
 
 const fPrecos = teste => [
     ['O teste cobra alguma coisa?', `Não. São ${teste} dias, e o pedido não pede cartão. A contagem começa no dia em que o seu acesso é liberado.`],
@@ -19,7 +19,7 @@ export default ({ planos }) => {
     return [
         {
             rota: 'modulos/', titulo: 'Módulos do sistema', js: ['monta'],
-            descricao: `Financeiro como base e ${planos.modulos.length} módulos para somar: feira, emissão de notas, escola, contratos, projetos, metas, mercado e mais. Veja o que cada um faz e quanto custa.`,
+            descricao: `Financeiro como base e ${planos.modulos.length} módulos para somar: feira, restaurante, transporte, contabilidade, emissão de notas, escola, contratos, projetos e mais. Veja o que cada um faz e quanto custa.`,
             corpo: `<section class="simples"><h1>Cada módulo cuida de uma parte da rotina.</h1><p>O Financeiro é a base e vem sempre ligado. Os outros você soma conforme o ramo. Desligar um deles tira do menu e guarda os dados.</p></section>
 <section class="tira" aria-label="Telas do sistema"><div class="tira-anda">${TIRA.map(([f, t]) => `<figure><div class="fone"><div class="fone-tela"><img src="~/estatico/fotos/${f}.webp" alt="" width="640" height="1312" loading="lazy"></div></div><figcaption>${t}</figcaption></figure>`).join('')}</div></section>
 <section class="folha"><ul class="pecas">${linha(planos.base, true)}${planos.modulos.map(m => linha(m)).join('')}</ul>

@@ -12,5 +12,7 @@
     "entrar": "",
     "entrar_leia_me": "Endereço em que os clientes entram no sistema. Vazio = o botão Entrar não aparece.",
     "empresa": { "razao_social": "", "cnpj": "", "endereco": "", "email_dos_dados": "" },
-    "aparecer_no_google": false
+    "aparecer_no_google": false,
+    "modulos_em_espera": ["apps_entrega"],
+    "modulos_em_espera_leia_me": "Módulos que o site ainda não vende. O de aplicativos espera a aprovação do iFood: quando sair, tire o nome daqui e ele aparece nos preços."
 }

@@ -33,6 +33,8 @@ Estão em [`dados/planos.json`](dados/planos.json), que é uma cópia do arquivo
 bash scripts/planos-para-o-site.sh ../erp-valen-site
 ```
 
+Módulo que ainda não pode ser vendido fica em `modulos_em_espera`, no [`dados/site.json`](dados/site.json). Hoje é o de aplicativos de entrega, que espera a aprovação do iFood.
+
 ## Mexer no site
 
 Precisa do Node 20.11 ou mais novo.
@@ -60,6 +62,6 @@ Para criar um guia, acrescente um item na lista `TEXTOS` de `paginas/guias.mjs`.
 node testes/site.e2e.mjs
 ```
 
-Abre o site num Chrome sem janela e confere as 22 páginas em cinco larguras de tela, os preços de cada ramo, as sete calculadoras, o pedido (com e sem painel), a busca da ajuda, o teclado, o modo de movimento reduzido e o site sem JavaScript.
+Abre o site num Chrome sem janela e confere as 25 páginas em cinco larguras de tela, os preços de cada ramo, as sete calculadoras, o pedido (com e sem painel), a busca da ajuda, o teclado, o modo de movimento reduzido e o site sem JavaScript.
 
 `node testes/capa.mjs` refaz a imagem que aparece quando alguém compartilha o link.
